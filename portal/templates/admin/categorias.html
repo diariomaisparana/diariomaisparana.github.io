@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% block titulo %}Categorias{% endblock %}
+{% block conteudo %}
+<div class="titulo"><h1>Categorias do menu</h1></div>
+<div class="categorias">
+{% for c in menu %}
+<div class="linha">
+  <form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}"><input type="hidden" name="id" value="{{ c.id }}">
+    <input name="nome" value="{{ c.nome }}" aria-label="Nome" required><input name="ordem" type="number" value="{{ c.ordem }}" aria-label="Ordem"><button class="botao botao-leve">Salvar</button></form>
+  <form method="post" action="{{ url_for('admin.excluir_categoria', categoria_id=c.id) }}" data-confirmar="Excluir a categoria “{{ c.nome }}”? Fontes e matérias ficam sem categoria."><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="perigo">Excluir</button></form>
+</div>
+{% endfor %}
+</div>
+<h2>Nova categoria</h2>
+<div class="categorias"><div class="linha"><form method="post"><input type="hidden" name="csrf" value="{{ csrf() }}">
+  <input name="nome" placeholder="Nome" aria-label="Nome" required><input name="ordem" type="number" value="{{ (menu|length + 1) * 10 }}" aria-label="Ordem"><button class="botao">Criar</button></form></div></div>
+{% endblock %}

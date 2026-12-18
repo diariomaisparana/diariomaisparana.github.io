@@ -1,0 +1,10 @@
+{% extends "admin/base.html" %}
+{% block titulo %}Mensagens{% endblock %}
+{% block conteudo %}
+<div class="titulo"><h1>Mensagens e pautas</h1></div>
+{% for m in pautas %}
+<article class="mensagem"><h2>{{ m.assunto }}</h2>
+  <p class="ajuda">{{ m.nome }}, <a href="mailto:{{ m.email }}">{{ m.email }}</a>, {{ m.recebida_em|data_extensa }}</p><p class="texto">{{ m.mensagem }}</p>
+  <form method="post" action="{{ url_for('admin.excluir_pauta', pauta_id=m.id) }}" data-confirmar="Excluir esta mensagem?"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="perigo">Excluir</button></form></article>
+{% else %}<p class="vazio">Nenhuma mensagem. O que chegar pela página de contato aparece aqui.</p>{% endfor %}
+{% endblock %}

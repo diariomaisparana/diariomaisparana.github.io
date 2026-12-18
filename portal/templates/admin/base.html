@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{% block titulo %}Painel{% endblock %} | {{ cfg.nome }}</title>
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  <style>:root{--primaria:{{ tema.primaria }};--sobre-primaria:{{ tema.sobre_primaria }};--destaque:{{ tema.destaque }};--topo:{{ tema.topo }};--sobre-topo:{{ tema.sobre_topo }}}</style>
+</head>
+<body>
+{% block corpo %}
+{% set item = request.endpoint.split('.')[1] %}
+<div class="painel">
+  <header class="lateral">
+    <a class="lateral-marca" href="{{ url_for('admin.artigos') }}">{% if cfg.logo %}<img src="{{ cfg.logo }}" alt="{{ cfg.nome }}">{% else %}{{ cfg.nome }}{% endif %}</a>
+    <nav aria-label="Painel">
+      <a href="{{ url_for('admin.artigos') }}" {% if 'artigo' in item %}aria-current="page"{% endif %}>Matérias</a>
+      <a href="{{ url_for('admin.fontes') }}" {% if 'fonte' in item %}aria-current="page"{% endif %}>Fontes RSS</a>
+      <a href="{{ url_for('admin.categorias') }}" {% if 'categoria' in item %}aria-current="page"{% endif %}>Categorias</a>
+      <a href="{{ url_for('admin.pautas') }}" {% if 'pauta' in item %}aria-current="page"{% endif %}>Mensagens</a>
+      <a href="{{ url_for('admin.configuracoes') }}" {% if 'configuracoes' in item %}aria-current="page"{% endif %}>Configurações</a>
+    </nav>
+    <div class="lateral-fim">
+      <a href="{{ url_for('publico.capa') }}" target="_blank" rel="noopener">Ver o portal</a>
+      <form method="post" action="{{ url_for('admin.sair') }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button>Sair</button></form>
+    </div>
+  </header>
+  <main>
+    {% for tipo, m in get_flashed_messages(with_categories=true) %}<p class="aviso {{ 'aviso-atencao' if tipo == 'aviso' }}" role="status">{{ m }}</p>{% endfor %}
+    {% block conteudo %}{% endblock %}
+  </main>
+</div>
+{% endblock %}
+<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+</body>
+</html>

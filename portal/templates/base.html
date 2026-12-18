@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{ 'en-CA' if idioma == 'en' else 'pt-BR' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}{{ cfg.nome }}: {{ cfg.slogan }}{% endblock %}</title>
+  {% block meta %}
+  <meta name="description" content="{{ cfg.slogan }}">
+  <meta property="og:title" content="{{ cfg.nome }}">
+  <meta property="og:description" content="{{ cfg.slogan }}">
+  {% endblock %}
+  <meta property="og:site_name" content="{{ cfg.nome }}">
+  <meta property="og:locale" content="{{ 'en_CA' if idioma == 'en' else 'pt_BR' }}">
+  <meta name="theme-color" content="{{ tema.topo }}">
+  <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  <script src="{{ url_for('static', filename='js/imagens.js') }}"></script>
+  <style>:root{--primaria:{{ tema.primaria }};--sobre-primaria:{{ tema.sobre_primaria }};--destaque:{{ tema.destaque }};--sobre-destaque:{{ tema.sobre_destaque }};--topo:{{ tema.topo }};--sobre-topo:{{ tema.sobre_topo }}}</style>
+</head>
+<body{% if estatico %} data-estatico{% endif %}>
+<a class="pular" href="#conteudo">{{ t('Ir para o conteúdo') }}</a>
+<header class="topo mapa">{% if cfg.fundo %}<img class="fundo" src="{{ cfg.fundo }}" alt="" aria-hidden="true">{% endif %}
+  <div class="largura topo-linha">
+    <a class="marca" href="{{ url_for('publico.capa') }}" aria-label="{{ cfg.nome }}, {{ t('página inicial') }}">
+      {% if cfg.logo %}<img src="{{ cfg.logo }}" alt="{{ cfg.nome }}" fetchpriority="high">{% else %}<span>{{ cfg.nome }}</span>{% endif %}
+    </a>
+    <div class="topo-lado">
+    <p class="topo-slogan">{{ cfg.slogan }}<span>{{ agora|data_extensa }}</span></p>
+    <form class="busca" action="{{ url_for('publico.busca') }}" role="search">
+      <label class="oculto" for="q">{{ t('Buscar notícias') }}</label>
+      <input id="q" name="q" type="search" placeholder="{{ t('Buscar notícias') }}" value="{{ consulta|default('') }}" maxlength="100" required>
+      <button type="submit" aria-label="{{ t('Buscar') }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    </form>
+    </div>
+  </div>
+</header>
+<nav class="menu" aria-label="{{ t('Editorias') }}">
+  <div class="largura">
+    <ul>
+      <li><a href="{{ url_for('publico.capa') }}" {% if request.endpoint == 'publico.capa' %}aria-current="page"{% endif %}>{{ t('Capa') }}</a></li>
+      {% for c in menu %}
+      <li><a href="{{ url_for('publico.categoria', slug=c.slug) }}" {% if ativo == c.slug %}aria-current="page"{% endif %}>{{ c.nome }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</nav>
+<main id="conteudo">
+{% block conteudo %}{% endblock %}
+</main>
+<footer class="rodape">
+  <div class="largura rodape-grade">
+    <div>
+      {% if cfg.logo %}<img class="rodape-logo" src="{{ cfg.logo }}" alt="{{ cfg.nome }}">{% else %}<strong>{{ cfg.nome }}</strong>{% endif %}
+      <p>{{ cfg.rodape|replace('{portal}', cfg.nome) }}</p>
+    </div>
+    <nav aria-label="{{ t('Editorias no rodapé') }}">
+      <h2>{{ t('Editorias') }}</h2>
+      <ul>
+        {% for c in menu %}<li><a href="{{ url_for('publico.categoria', slug=c.slug) }}">{{ c.nome }}</a></li>{% endfor %}
+        <li><a href="{{ url_for('publico.giro') }}">{{ t('Giro de Notícias') }}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="{{ t('Institucional') }}">
+      <h2>{{ t('Institucional') }}</h2>
+      <ul>
+        <li><a href="{{ url_for('publico.sobre') }}">{{ t('Sobre o portal') }}</a></li>
+        <li><a href="{{ url_for('publico.expediente') }}">{{ t('Expediente e política editorial') }}</a></li>
+        <li><a href="{{ url_for('publico.contato') }}">{{ t('Contato e envio de pauta') }}</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="largura rodape-fim">© {{ agora.year }} {{ cfg.nome }}. {{ t('As chamadas marcadas com seta pertencem aos veículos de origem.') }}</div>
+</footer>
+<script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+</body>
+</html>

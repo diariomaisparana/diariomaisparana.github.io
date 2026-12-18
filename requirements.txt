@@ -1,0 +1,12 @@
+Flask>=3.0,<4
+feedparser>=6.0.11,<7
+requests>=2.32,<3
+beautifulsoup4>=4.12,<5
+Markdown>=3.6,<4
+nh3>=0.2.18,<1
+python-dotenv>=1.0,<2
+Pillow>=10.4,<13
+tzdata>=2024.1
+gunicorn>=22,<24; platform_system != "Windows"
+# O Python 3.9 do macOS usa LibreSSL, sem suporte completo no urllib3 2.x
+urllib3<2; python_version < "3.10"

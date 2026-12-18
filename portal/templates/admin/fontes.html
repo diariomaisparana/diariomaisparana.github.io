@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% block titulo %}Fontes RSS{% endblock %}
+{% block conteudo %}
+<div class="titulo"><h1>Fontes RSS</h1>
+  <form method="post" action="{{ url_for('admin.forcar_atualizacao') }}" data-ocupado="Atualizando…"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="botao botao-leve">Forçar atualização agora</button></form>
+  <a class="botao" href="{{ url_for('admin.editar_fonte') }}">Nova fonte</a></div>
+<p class="ajuda">Os feeds se renovam sozinhos a cada {{ cfg.cache_ttl_minutos }} minutos, quando há visitas.</p>
+<div class="rolagem"><table>
+  <thead><tr><th>Fonte</th><th>Categoria</th><th>Situação</th><th>Chamadas</th><th><span class="oculto">Ações</span></th></tr></thead>
+  <tbody>
+  {% for f in fontes %}
+  <tr class="{{ 'apagada' if not f.ativa }}">
+    <td><a class="forte" href="{{ url_for('admin.editar_fonte', fonte_id=f.id) }}">{{ f.nome }}</a><small class="url">{{ f.url }}</small></td>
+    <td>{{ f.categoria or 'Sem categoria' }}</td>
+    <td>{% if not f.ativa %}<span class="estado">Desativada</span>{% elif f.erro %}<span class="estado estado-erro">Com erro</span><small>{{ f.erro }}</small>{% elif f.atualizada_em %}<span class="estado estado-ok">Ativa</span><small>{{ f.atualizada_em|relativo }}</small>{% else %}<span class="estado">Aguardando</span>{% endif %}</td>
+    <td class="num">{{ f.total }}</td>
+    <td class="acoes">
+      <form method="post" action="{{ url_for('admin.alternar_fonte', fonte_id=f.id) }}"><input type="hidden" name="csrf" value="{{ csrf() }}"><button>{{ 'Desativar' if f.ativa else 'Ativar' }}</button></form>
+      <form method="post" action="{{ url_for('admin.excluir_fonte', fonte_id=f.id) }}" data-confirmar="Excluir a fonte “{{ f.nome }}” e as chamadas dela?"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="perigo">Excluir</button></form></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% endblock %}

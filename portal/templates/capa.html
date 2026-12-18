@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "_partes.html" as p with context %}
+{% block meta %}{{ super() }}
+<meta property="og:image" content="{{ url_for('static', filename='img/social.png', _external=True) }}">
+<meta name="twitter:card" content="summary_large_image">{% endblock %}
+{% block conteudo %}
+<h1 class="oculto">{{ cfg.nome }}</h1>
+<div class="mapa mapa-capa">{% if cfg.fundo %}<img class="fundo" src="{{ cfg.fundo }}" alt="" aria-hidden="true">{% endif %}
+<div class="largura abertura{% if not manchete %} abertura-sem-manchete{% endif %}">
+  {% if manchete %}<div class="manchete">{{ p.chamada(manchete, nivel=2, prioridade=true) }}</div>{% endif %}
+  <section class="ultimas" aria-labelledby="t-ultimas">
+    <h2 id="t-ultimas" class="tarja">{{ t('Últimas notícias') }}</h2>
+    {% for n in ultimas %}{{ p.chamada(n, com_foto=false, com_resumo=false) }}{% else %}
+    <p class="vazio" data-falha="{{ t('Não foi possível buscar notícias agora. Verifique a conexão e recarregue a página.') }}" data-aguardando="{{ url_for('publico.status_giro') }}">{{ t('Buscando as primeiras notícias nas fontes. A página recarrega sozinha em alguns segundos.') }}</p>
+    {% endfor %}
+  </section>
+</div>
+</div>
+
+{% if giro %}
+<section class="largura secao" aria-labelledby="t-giro">
+  <div class="cabeca">
+    <h2 id="t-giro">{{ t('Giro de Notícias') }}</h2>
+    <a href="{{ url_for('publico.giro') }}">{{ t('Ver todas') }}</a>
+  </div>
+  <div class="grade grade-4">{% for n in giro %}{{ p.chamada(n, com_resumo=false) }}{% endfor %}</div>
+</section>
+{% endif %}
+
+{% if blocos %}
+<div class="largura secao blocos">
+  {% for b in blocos %}
+  <section class="folha" aria-labelledby="t-{{ b.categoria.slug }}">
+    <h2 id="t-{{ b.categoria.slug }}" class="tarja"><a href="{{ url_for('publico.categoria', slug=b.categoria.slug) }}">{{ b.categoria.nome }}</a></h2>
+    <div class="bloco">
+      {{ p.chamada(b.principal, com_resumo=loop.first) }}
+      <div>{% for n in (b.lista if loop.first else b.lista[:3]) %}{{ p.chamada(n, com_foto=false, com_resumo=false) }}{% endfor %}</div>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

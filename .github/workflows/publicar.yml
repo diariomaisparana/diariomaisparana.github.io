@@ -1,0 +1,53 @@
+name: Publicar o portal
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"   # de hora em hora
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write   # só para o passo "Manter o agendamento"
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # Guarda as chamadas já coletadas entre uma rodada e outra
+      - uses: actions/cache@v6
+        with:
+          path: instance/portal.db
+          key: chamadas-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: chamadas-
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: python publicar.py gerar "${{ steps.pages.outputs.base_url }}"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      # O GitHub pausa agendamentos após 60 dias sem alterações no repositório. Reativar zera a contagem.
+      - name: Manter o agendamento
+        if: github.event_name != 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable publicar.yml --repo "$GITHUB_REPOSITORY"

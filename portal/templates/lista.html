@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "_partes.html" as p with context %}
+{% block titulo %}{{ titulo }} | {{ cfg.nome }}{% endblock %}
+{% block conteudo %}
+<div class="largura pagina-lista">
+  <h1>{{ titulo }}</h1>
+  {% if chamadas %}
+  <div class="fila">{% for n in chamadas %}{{ p.chamada(n, nivel=2) }}{% endfor %}</div>
+  {% else %}<p class="vazio">{{ t('Nenhuma chamada por aqui no momento. Volte em alguns minutos ou veja as outras editorias.') }}</p>{% endif %}
+  {% if pagina > 1 or tem_mais %}
+  <nav class="paginas" aria-label="{{ t('Páginas') }}">
+    {% if pagina > 1 %}<a href="{{ endereco_pagina(pagina - 1) }}">{{ t('Mais recentes') }}</a>{% else %}<span></span>{% endif %}
+    <span>{{ t('Página') }} {{ pagina }}</span>
+    {% if tem_mais %}<a href="{{ endereco_pagina(pagina + 1) }}">{{ t('Mais antigas') }}</a>{% else %}<span></span>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

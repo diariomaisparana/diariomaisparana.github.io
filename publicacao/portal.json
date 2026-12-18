@@ -1,0 +1,309 @@
+{
+ "configuracoes": {
+  "cache_ttl_minutos": "30",
+  "cor_destaque": "#6CCB6E",
+  "cor_primaria": "#1E771F",
+  "cor_topo": "#2D2D46",
+  "email_contato": "",
+  "fundo": "/static/img/fundo.webp",
+  "idioma": "pt",
+  "logo": "/static/img/logo.png",
+  "nome": "Portal Diário + Paraná",
+  "pagina_expediente": "## Expediente\n\n**Redação:** {portal}\n\n## Política editorial\n\n**Conteúdo próprio.** As matérias que abrem dentro do portal são autorais, escritas e revisadas pela redação do {portal}. Dados e pesquisas citados trazem a fonte no próprio texto. Quando uma matéria usa informações fornecidas pela empresa retratada, o texto avisa.\n\n**Conteúdo de terceiros.** Nas chamadas de outros veículos exibimos apenas título, resumo curto, imagem e link. Os direitos pertencem aos veículos de origem. Se a sua publicação não deseja aparecer aqui, escreva pela página de contato.\n\n**Correções.** Erros são corrigidos assim que confirmados. Avise pela página de contato e informe o endereço da matéria.",
+  "pagina_sobre": "O {portal} é um portal de notícias dedicado à indústria, à tecnologia, à automação e aos negócios do Paraná, com o que acontece no Brasil e afeta o estado.\n\n## O que você encontra aqui\n\n**Chamadas de outros veículos.** Mostramos título, resumo curto e imagem, com o nome da fonte. Elas trazem uma seta ao lado do título, e a leitura completa acontece no site original.\n\n**Matérias que abrem aqui.** São textos completos, produzidos e assinados pela redação do {portal}.\n\n## Para quem escrevemos\n\nPara quem trabalha na produção, na manutenção, na engenharia e na gestão de empresas industriais, e para quem quer entender como a tecnologia muda o trabalho e a economia.",
+  "rodape": "O {portal} acompanha a indústria, a tecnologia e os negócios do Paraná. Publicamos matérias próprias e reunimos chamadas de outros veículos, sempre com crédito e link para a matéria original.",
+  "slogan": "Indústria, tecnologia e negócios do Paraná, todos os dias"
+ },
+ "categorias": [
+  {
+   "id": 1,
+   "nome": "Indústria 4.0",
+   "slug": "industria-4-0",
+   "ordem": 20
+  },
+  {
+   "id": 2,
+   "nome": "Tecnologia & IA",
+   "slug": "tecnologia-ia",
+   "ordem": 30
+  },
+  {
+   "id": 3,
+   "nome": "Economia",
+   "slug": "economia",
+   "ordem": 40
+  },
+  {
+   "id": 4,
+   "nome": "Mercado de Trabalho",
+   "slug": "mercado-de-trabalho",
+   "ordem": 50
+  },
+  {
+   "id": 5,
+   "nome": "Paraná",
+   "slug": "parana",
+   "ordem": 10
+  }
+ ],
+ "fontes": [
+  {
+   "id": 1,
+   "nome": "Google Notícias: indústria e automação",
+   "url": "https://news.google.com/rss/search?q=industria+automacao+inteligencia+artificial+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+   "categoria_id": 1,
+   "ativa": 1
+  },
+  {
+   "id": 2,
+   "nome": "Google Notícias: manutenção preditiva e IoT",
+   "url": "https://news.google.com/rss/search?q=%22manuten%C3%A7%C3%A3o+preditiva%22+OR+%22ind%C3%BAstria+4.0%22+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+   "categoria_id": 1,
+   "ativa": 1
+  },
+  {
+   "id": 3,
+   "nome": "Automação Industrial",
+   "url": "https://www.automacaoindustrial.info/feed/",
+   "categoria_id": 1,
+   "ativa": 1
+  },
+  {
+   "id": 4,
+   "nome": "G1 Tecnologia",
+   "url": "https://g1.globo.com/rss/g1/tecnologia/",
+   "categoria_id": 2,
+   "ativa": 1
+  },
+  {
+   "id": 5,
+   "nome": "Canaltech",
+   "url": "https://canaltech.com.br/rss/",
+   "categoria_id": 2,
+   "ativa": 1
+  },
+  {
+   "id": 6,
+   "nome": "Olhar Digital",
+   "url": "https://olhardigital.com.br/feed/",
+   "categoria_id": 2,
+   "ativa": 1
+  },
+  {
+   "id": 7,
+   "nome": "Convergência Digital",
+   "url": "https://www.convergenciadigital.com.br/feed/",
+   "categoria_id": 2,
+   "ativa": 0
+  },
+  {
+   "id": 8,
+   "nome": "Agência Brasil Economia",
+   "url": "https://agenciabrasil.ebc.com.br/rss/economia/feed.xml",
+   "categoria_id": 3,
+   "ativa": 1
+  },
+  {
+   "id": 9,
+   "nome": "G1 Economia",
+   "url": "https://g1.globo.com/dynamo/economia/rss2.xml",
+   "categoria_id": 3,
+   "ativa": 1
+  },
+  {
+   "id": 10,
+   "nome": "InfoMoney",
+   "url": "https://www.infomoney.com.br/feed/",
+   "categoria_id": 3,
+   "ativa": 1
+  },
+  {
+   "id": 11,
+   "nome": "G1 Trabalho e Carreira",
+   "url": "https://g1.globo.com/rss/g1/trabalho-e-carreira/",
+   "categoria_id": 4,
+   "ativa": 1
+  },
+  {
+   "id": 12,
+   "nome": "Google Notícias: emprego na indústria",
+   "url": "https://news.google.com/rss/search?q=emprego+industria+qualificacao+senai+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+   "categoria_id": 4,
+   "ativa": 1
+  },
+  {
+   "id": 13,
+   "nome": "Google Notícias: indústria no Paraná",
+   "url": "https://news.google.com/rss/search?q=industria+Paran%C3%A1+investimento+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+   "categoria_id": 5,
+   "ativa": 1
+  },
+  {
+   "id": 14,
+   "nome": "Bem Paraná",
+   "url": "https://www.bemparana.com.br/feed/",
+   "categoria_id": 5,
+   "ativa": 0
+  },
+  {
+   "id": 15,
+   "nome": "G1 Paraná",
+   "url": "https://g1.globo.com/rss/g1/pr/parana/",
+   "categoria_id": 5,
+   "ativa": 0
+  },
+  {
+   "id": 16,
+   "nome": "Economia PR",
+   "url": "https://economiapr.com.br/feed/",
+   "categoria_id": 5,
+   "ativa": 1
+  },
+  {
+   "id": 17,
+   "nome": "Agência Estadual de Notícias",
+   "url": "https://www.parana.pr.gov.br/rss.xml",
+   "categoria_id": 5,
+   "ativa": 1
+  },
+  {
+   "id": 18,
+   "nome": "Tribuna do Paraná",
+   "url": "https://www.tribunapr.com.br/feed/",
+   "categoria_id": 5,
+   "ativa": 1
+  },
+  {
+   "id": 19,
+   "nome": "RIC",
+   "url": "https://ric.com.br/feed/",
+   "categoria_id": 5,
+   "ativa": 1
+  },
+  {
+   "id": 20,
+   "nome": "Google Notícias: tecnologia no Paraná",
+   "url": "https://news.google.com/rss/search?q=(tecnologia+OR+startup+OR+inova%C3%A7%C3%A3o)+(Curitiba+OR+Londrina+OR+Maring%C3%A1+OR+Cascavel)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+   "categoria_id": 2,
+   "ativa": 1
+  },
+  {
+   "id": 21,
+   "nome": "Google Notícias: economia do Paraná",
+   "url": "https://news.google.com/rss/search?q=intitle:Paran%C3%A1+(economia+OR+exporta%C3%A7%C3%B5es+OR+cooperativa+OR+energia+OR+investimentos)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+   "categoria_id": 3,
+   "ativa": 1
+  },
+  {
+   "id": 22,
+   "nome": "Google Notícias: emprego no Paraná",
+   "url": "https://news.google.com/rss/search?q=(emprego+OR+vagas+OR+Senai)+(Paran%C3%A1+OR+Curitiba)+when:7d&hl=pt-BR&gl=BR&ceid=BR:pt-419",
+   "categoria_id": 4,
+   "ativa": 1
+  }
+ ],
+ "artigos": [
+  {
+   "id": 1,
+   "slug": "startup-de-curitiba-quer-crescer-com-a-procura-da-industria-por-ia-e-automacao-parana-e-pr",
+   "titulo": "Startup de Curitiba quer crescer com a procura da indústria por IA e automação: “Paraná é prioridade”, afirma empresário",
+   "linha_fina": "Hyperlink aposta em sensores e inteligência artificial para manutenção de máquinas, em um país onde o uso da tecnologia nas fábricas mais que dobrou em dois anos",
+   "autor": "Redação",
+   "categoria_id": 3,
+   "corpo": "A corrida das fábricas brasileiras por inteligência artificial e automação abriu espaço para empresas de tecnologia que conhecem o chão de fábrica. É nesse movimento que a Hyperlink Tecnologia, startup sediada em Curitiba, pretende crescer. E o primeiro mercado está definido.\n\n“Paraná é prioridade”, afirma o empresário Danilo Eugênio Gracindo, engenheiro e fundador da empresa.\n\nA Hyperlink desenvolve soluções de inteligência artificial, sensores e automação voltadas à manutenção preditiva e à eficiência industrial. A proposta é acompanhar o comportamento das máquinas, como a vibração de um motor, e avisar a equipe de manutenção antes que o equipamento pare.\n\n## Demanda em alta\n\nOs números ajudam a entender a aposta. Segundo o [IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-noticias/noticias/44551-de-2022-a-2024-percentual-de-empresas-industriais-utilizando-inteligencia-artificial-subiu-de-16-9-para-41-9), a parcela de empresas industriais com 100 ou mais empregados que usam inteligência artificial passou de 16,9% em 2022 para 41,9% em 2024.\n\nBoa parte desse uso ainda está em áreas como administração e comercialização. A produção e a manutenção, onde a startup atua, têm caminho a percorrer, e é aí que está a oportunidade.\n\n## Por que o Paraná\n\nO estado oferece um mercado grande perto de casa. Dados do IBGE [analisados pelo Ipardes](https://www.parana.pr.gov.br/aen/Noticia/Parana-ganha-espaco-na-industria-brasileira-desde-2018-e-producao-chega-R-184-bilhoes) mostram que a riqueza gerada pela indústria paranaense foi de R$ 91 bilhões em 2018 para R$ 184 bilhões em 2024, em valores absolutos. A participação do estado no total nacional subiu de 6,89% para 7,22%.\n\nNo longo prazo, o avanço é ainda mais claro. O Paraná foi o estado que mais ampliou sua presença na indústria brasileira entre 1985 e 2024, de acordo com [estudo do IEDI](https://www.parana.pr.gov.br/aen/Noticia/Parana-e-o-estado-que-mais-ganhou-espaco-na-industria-brasileira-em-4-decadas-aponta). A indústria de transformação responde hoje por 20,6% do PIB paranaense, acima da média nacional, de 15,2%.\n\nA variedade também conta. Alimentos, papel, veículos, máquinas e produtos químicos dividem o mesmo território, e cada setor tem uma necessidade diferente de medição e controle.\n\n## O desafio de sair do piloto\n\nInteresse não é o mesmo que contrato. Muitas fábricas têm máquinas antigas, sem sensores, e registros de manutenção ainda em papel. Antes de qualquer algoritmo, é preciso coletar dados confiáveis.\n\nTambém pesa o retorno. Para uma indústria média, o projeto precisa mostrar resultado em um problema concreto, como uma parada que se repete ou um motor que consome mais do que deveria. Começar por um equipamento crítico e ampliar depois costuma reduzir o risco.\n\nPara empresas como a Hyperlink, a proximidade pode ser uma vantagem. Sensor precisa de instalação, ajuste e assistência, e atender clientes do próprio estado encurta esse caminho.\n\n---\n\n**Sobre esta matéria:** produzida pela redação com informações fornecidas pela Hyperlink Tecnologia. Site: [site.hyperlinktecnologia.online](https://site.hyperlinktecnologia.online). Instagram: [@hyperlinkbr](https://www.instagram.com/hyperlinkbr).",
+   "imagem": "/static/img/capas/profissional-fabrica.jpg",
+   "imagem_legenda": "Danilo Eugênio Gracindo, fundador da Hyperlink Tecnologia. Foto: divulgação",
+   "publicado": 1,
+   "destaque": 0,
+   "publicado_em": "2026-12-18T17:12:37Z",
+   "atualizado_em": "2026-12-18T17:12:37Z",
+   "busca": "startup de curitiba quer crescer com a procura da industria por ia e automacao parana e prioridade afirma empresario hyperlink aposta em sensores e inteligencia artificial para manutencao de maquinas em um pais onde o uso da tecnologia nas fabricas mais que dobrou em dois anos redacao a corrida das fabricas brasileiras por inteligencia artificial e automacao abriu espaco para empresas de tecnologia que conhecem o chao de fabrica e nesse movimento que a hyperlink tecnologia startup sediada em curitiba pretende crescer e o primeiro mercado esta definido parana e prioridade afirma o empresario danilo eugenio gracindo engenheiro e fundador da empresa a hyperlink desenvolve solucoes de inteligencia artificial sensores e automacao voltadas a manutencao preditiva e a eficiencia industrial a proposta e acompanhar o comportamento das maquinas como a vibracao de um motor e avisar a equipe de manutencao antes que o equipamento pare demanda em alta os numeros ajudam a entender a aposta segundo o ibge https agenciadenoticias ibge gov br agencia noticias 2012 agencia noticias noticias 44551 de 2022 a 2024 percentual de empresas industriais utilizando inteligencia artificial subiu de 16 9 para 41 9 a parcela de empresas industriais com 100 ou mais empregados que usam inteligencia artificial passou de 16 9 em 2022 para 41 9 em 2024 boa parte desse uso ainda esta em areas como administracao e comercializacao a producao e a manutencao onde a startup atua tem caminho a percorrer e e ai que esta a oportunidade por que o parana o estado oferece um mercado grande perto de casa dados do ibge analisados pelo ipardes https www parana pr gov br aen noticia parana ganha espaco na industria brasileira desde 2018 e producao chega r 184 bilhoes mostram que a riqueza gerada pela industria paranaense foi de r 91 bilhoes em 2018 para r 184 bilhoes em 2024 em valores absolutos a participacao do estado no total nacional subiu de 6 89 para 7 22 no longo prazo o avanco e ainda mais claro o parana foi o estado que mais ampliou sua presenca na industria brasileira entre 1985 e 2024 de acordo com estudo do iedi https www parana pr gov br aen noticia parana e o estado que mais ganhou espaco na industria brasileira em 4 decadas aponta a industria de transformacao responde hoje por 20 6 do pib paranaense acima da media nacional de 15 2 a variedade tambem conta alimentos papel veiculos maquinas e produtos quimicos dividem o mesmo territorio e cada setor tem uma necessidade diferente de medicao e controle o desafio de sair do piloto interesse nao e o mesmo que contrato muitas fabricas tem maquinas antigas sem sensores e registros de manutencao ainda em papel antes de qualquer algoritmo e preciso coletar dados confiaveis tambem pesa o retorno para uma industria media o projeto precisa mostrar resultado em um problema concreto como uma parada que se repete ou um motor que consome mais do que deveria comecar por um equipamento critico e ampliar depois costuma reduzir o risco para empresas como a hyperlink a proximidade pode ser uma vantagem sensor precisa de instalacao ajuste e assistencia e atender clientes do proprio estado encurta esse caminho sobre esta materia produzida pela redacao com informacoes fornecidas pela hyperlink tecnologia site site hyperlinktecnologia online https site hyperlinktecnologia online instagram hyperlinkbr https www instagram com hyperlinkbr",
+   "veiculo": ""
+  },
+  {
+   "id": 2,
+   "slug": "manutencao-preditiva-deixa-de-ser-assunto-so-de-grande-industria",
+   "titulo": "Manutenção preditiva deixa de ser assunto só de grande indústria",
+   "linha_fina": "Sensores mais baratos e projetos menores permitem que pequenas fábricas comecem por uma única máquina crítica",
+   "autor": "Redação",
+   "categoria_id": 1,
+   "corpo": "Durante muito tempo, acompanhar a saúde de uma máquina em tempo real foi privilégio de refinarias, siderúrgicas e montadoras. O equipamento de medição era caro, a análise exigia especialista e o investimento só se pagava em plantas enormes. Esse cenário mudou, e pequenas indústrias começam a olhar para a manutenção preditiva com outros olhos.\n\n## Três formas de cuidar da mesma máquina\n\nVale separar os conceitos, que costumam ser confundidos:\n\n- **Corretiva:** conserta depois que quebra. Parece barata até o dia em que a peça não está no estoque.\n- **Preventiva:** troca componentes por calendário ou horas de uso. Reduz surpresas, mas descarta peças que ainda teriam vida útil.\n- **Preditiva:** mede a condição real do equipamento e indica quando intervir.\n\nAs três convivem. Ninguém precisa monitorar uma lâmpada, assim como não faz sentido esperar a quebra do compressor que alimenta a fábrica inteira.\n\n## Por onde começar\n\nO erro mais comum é tentar monitorar tudo de uma vez. O caminho mais seguro é escolher uma máquina que atenda a três condições: se ela parar, a produção para; ela já deu problema antes; e a falha costuma dar sinais, como calor, ruído ou vibração.\n\nMotores, bombas, ventiladores, redutores e compressores são bons candidatos. Neles, vibração e temperatura contam boa parte da história. Desalinhamento, desbalanceamento, folga e desgaste de rolamento deixam marcas diferentes na medição, que um técnico treinado aprende a reconhecer.\n\n## O primeiro mês é de escuta\n\nInstalado o sensor, vem uma etapa que muita gente pula: conhecer o comportamento normal da máquina. Sem essa referência, qualquer variação parece defeito. O ideal é registrar algumas semanas de operação, com anotações sobre troca de produto, limpeza e paradas programadas.\n\nSó depois entram os limites de alerta. E aqui menos é mais. Um sistema que dispara dez avisos por dia deixa de ser lido na segunda semana.\n\n## Quanto isso precisa render\n\nAntes de comprar, a conta deve ser feita no papel. Quanto custa uma hora parada, somando produção perdida, horas extras, frete urgente e peça comprada às pressas? Quantas paradas aconteceram no último ano? Se a empresa não sabe responder, o primeiro investimento é um caderno de registro, não um sensor.\n\nCom esse histórico em mãos, fica mais fácil definir a meta do piloto e decidir, em três ou seis meses, se vale expandir.\n\n## Cuidados na contratação\n\nAlgumas perguntas ajudam a evitar arrependimento:\n\n1. Os dados pertencem à empresa e podem ser exportados?\n2. O sistema continua registrando se a internet cair?\n3. Quem interpreta os alertas nos primeiros meses?\n4. Qual é o custo mensal depois da instalação?\n5. O sensor suporta o calor, a poeira e a umidade do local?\n\nA tecnologia resolve a medição. A rotina de olhar o dado, abrir a ordem de serviço e registrar o que foi encontrado continua sendo uma decisão de gestão. É ela que separa o projeto que vira hábito daquele que termina como um painel bonito que ninguém abre.",
+   "imagem": "/static/img/capas/manutencao-preditiva.jpg",
+   "imagem_legenda": "Compressor em casa de máquinas de um sistema industrial de refrigeração. Foto recortada: Endora6398, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Screw_compressor_2.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)",
+   "publicado": 1,
+   "destaque": 0,
+   "publicado_em": "2026-12-16T23:24:21Z",
+   "atualizado_em": "2026-12-18T03:24:21Z",
+   "busca": "manutencao preditiva deixa de ser assunto so de grande industria sensores mais baratos e projetos menores permitem que pequenas fabricas comecem por uma unica maquina critica redacao durante muito tempo acompanhar a saude de uma maquina em tempo real foi privilegio de refinarias siderurgicas e montadoras o equipamento de medicao era caro a analise exigia especialista e o investimento so se pagava em plantas enormes esse cenario mudou e pequenas industrias comecam a olhar para a manutencao preditiva com outros olhos tres formas de cuidar da mesma maquina vale separar os conceitos que costumam ser confundidos corretiva conserta depois que quebra parece barata ate o dia em que a peca nao esta no estoque preventiva troca componentes por calendario ou horas de uso reduz surpresas mas descarta pecas que ainda teriam vida util preditiva mede a condicao real do equipamento e indica quando intervir as tres convivem ninguem precisa monitorar uma lampada assim como nao faz sentido esperar a quebra do compressor que alimenta a fabrica inteira por onde comecar o erro mais comum e tentar monitorar tudo de uma vez o caminho mais seguro e escolher uma maquina que atenda a tres condicoes se ela parar a producao para ela ja deu problema antes e a falha costuma dar sinais como calor ruido ou vibracao motores bombas ventiladores redutores e compressores sao bons candidatos neles vibracao e temperatura contam boa parte da historia desalinhamento desbalanceamento folga e desgaste de rolamento deixam marcas diferentes na medicao que um tecnico treinado aprende a reconhecer o primeiro mes e de escuta instalado o sensor vem uma etapa que muita gente pula conhecer o comportamento normal da maquina sem essa referencia qualquer variacao parece defeito o ideal e registrar algumas semanas de operacao com anotacoes sobre troca de produto limpeza e paradas programadas so depois entram os limites de alerta e aqui menos e mais um sistema que dispara dez avisos por dia deixa de ser lido na segunda semana quanto isso precisa render antes de comprar a conta deve ser feita no papel quanto custa uma hora parada somando producao perdida horas extras frete urgente e peca comprada as pressas quantas paradas aconteceram no ultimo ano se a empresa nao sabe responder o primeiro investimento e um caderno de registro nao um sensor com esse historico em maos fica mais facil definir a meta do piloto e decidir em tres ou seis meses se vale expandir cuidados na contratacao algumas perguntas ajudam a evitar arrependimento 1 os dados pertencem a empresa e podem ser exportados 2 o sistema continua registrando se a internet cair 3 quem interpreta os alertas nos primeiros meses 4 qual e o custo mensal depois da instalacao 5 o sensor suporta o calor a poeira e a umidade do local a tecnologia resolve a medicao a rotina de olhar o dado abrir a ordem de servico e registrar o que foi encontrado continua sendo uma decisao de gestao e ela que separa o projeto que vira habito daquele que termina como um painel bonito que ninguem abre",
+   "veiculo": ""
+  },
+  {
+   "id": 3,
+   "slug": "do-campo-a-linha-de-montagem-sensores-conectados-avancam-na-industria-do-parana",
+   "titulo": "Do campo à linha de montagem, sensores conectados avançam na indústria do Paraná",
+   "linha_fina": "Perfil diversificado da economia estadual abre espaço para aplicações de internet das coisas em alimentos, madeira, papel e metalmecânica",
+   "autor": "Redação",
+   "categoria_id": 5,
+   "corpo": "Poucos estados brasileiros reúnem, em um raio de poucas horas de estrada, cooperativas agroindustriais, fábricas de papel, montadoras, polos moveleiros e um porto de grande movimento. Essa variedade ajuda a explicar por que o Paraná é terreno fértil para a internet das coisas industrial, a rede de sensores que mede o que acontece nas máquinas e transmite a informação para quem decide.\n\nNo país, a tecnologia já está na metade das empresas industriais de maior porte. Dados do [IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-noticias/noticias/44551-de-2022-a-2024-percentual-de-empresas-industriais-utilizando-inteligencia-artificial-subiu-de-16-9-para-41-9) mostram que 50,3% das indústrias com 100 ou mais empregados usavam internet das coisas em 2024.\n\n## Cada setor, uma necessidade\n\nNa **agroindústria**, forte no Oeste e no Norte do estado, o foco está na temperatura. Câmaras frias, túneis de congelamento e silos dependem de controle constante. Um registro automático substitui a ronda com prancheta e ainda serve de prova em auditorias sanitárias.\n\nEm **papel, celulose e madeira**, presentes nos Campos Gerais e no Centro-Sul, as máquinas operam por longos períodos sem interrupção. Ali, vibração de rolos, temperatura de mancais e umidade do material são as medições que mais interessam.\n\nNo setor **automotivo e metalmecânico**, concentrado na Região Metropolitana de Curitiba, o uso passa por contagem de ciclos, tempo de parada e consumo de energia por equipamento.\n\nJá no **polo moveleiro** de Arapongas, com muitas empresas médias e pequenas, a porta de entrada costuma ser mais simples: saber quantas horas cada máquina realmente trabalhou no dia.\n\n## O desafio da conexão\n\nNem toda fábrica tem rede sem fio confiável no galpão, e estruturas metálicas atrapalham o sinal. Por isso, a escolha da tecnologia de comunicação pesa tanto quanto a do sensor.\n\nRedes de longo alcance e baixo consumo, como LoRaWAN, funcionam bem para medições espaçadas em áreas grandes. Wi-Fi atende a pontos com energia e cobertura. Redes cabeadas continuam preferidas quando o dado participa do controle da máquina e não pode atrasar.\n\nOutro ponto é a segurança. Cada sensor conectado é também uma porta de entrada. Separar a rede da produção da rede do escritório, trocar senhas de fábrica e manter os equipamentos atualizados são cuidados básicos que ainda faltam em muitos projetos.\n\n## Conhecimento perto de casa\n\nO estado conta com uma rede de formação e pesquisa que pode apoiar quem está começando, com universidades públicas, campi da UTFPR em várias regiões, unidades do Senai e o Tecpar. Para uma empresa pequena, um projeto com alunos e professores pode ser um modo acessível de testar uma ideia antes de comprar equipamentos.\n\n## Começar pela pergunta\n\nQuem já passou pela implantação costuma dar o mesmo conselho: o projeto deve nascer de uma pergunta, e não de um catálogo. Por que a câmara três consome mais que as outras? Em que turno a linha perde mais tempo? Qual motor vai falhar primeiro?\n\nCom a pergunta definida, fica claro o que medir, com que frequência e quem precisa receber a resposta. O sensor é a parte mais visível do projeto, mas o resultado aparece quando alguém muda uma decisão por causa dele.",
+   "imagem": "/static/img/capas/sensores-parana.jpg",
+   "imagem_legenda": "Linha de envase em uma vinícola na Espanha, em imagem ilustrativa. Foto: Gobierno de Castilla-La Mancha, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2021-12-10_-_Visita_a_las_instalaciones_de_la_bodega_%E2%80%98Jes%C3%BAs_del_Perd%C3%B3n%E2%80%99_-_51737878759.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)",
+   "publicado": 1,
+   "destaque": 0,
+   "publicado_em": "2026-12-15T23:24:21Z",
+   "atualizado_em": "2026-12-18T03:24:21Z",
+   "busca": "do campo a linha de montagem sensores conectados avancam na industria do parana perfil diversificado da economia estadual abre espaco para aplicacoes de internet das coisas em alimentos madeira papel e metalmecanica redacao poucos estados brasileiros reunem em um raio de poucas horas de estrada cooperativas agroindustriais fabricas de papel montadoras polos moveleiros e um porto de grande movimento essa variedade ajuda a explicar por que o parana e terreno fertil para a internet das coisas industrial a rede de sensores que mede o que acontece nas maquinas e transmite a informacao para quem decide no pais a tecnologia ja esta na metade das empresas industriais de maior porte dados do ibge https agenciadenoticias ibge gov br agencia noticias 2012 agencia noticias noticias 44551 de 2022 a 2024 percentual de empresas industriais utilizando inteligencia artificial subiu de 16 9 para 41 9 mostram que 50 3 das industrias com 100 ou mais empregados usavam internet das coisas em 2024 cada setor uma necessidade na agroindustria forte no oeste e no norte do estado o foco esta na temperatura camaras frias tuneis de congelamento e silos dependem de controle constante um registro automatico substitui a ronda com prancheta e ainda serve de prova em auditorias sanitarias em papel celulose e madeira presentes nos campos gerais e no centro sul as maquinas operam por longos periodos sem interrupcao ali vibracao de rolos temperatura de mancais e umidade do material sao as medicoes que mais interessam no setor automotivo e metalmecanico concentrado na regiao metropolitana de curitiba o uso passa por contagem de ciclos tempo de parada e consumo de energia por equipamento ja no polo moveleiro de arapongas com muitas empresas medias e pequenas a porta de entrada costuma ser mais simples saber quantas horas cada maquina realmente trabalhou no dia o desafio da conexao nem toda fabrica tem rede sem fio confiavel no galpao e estruturas metalicas atrapalham o sinal por isso a escolha da tecnologia de comunicacao pesa tanto quanto a do sensor redes de longo alcance e baixo consumo como lorawan funcionam bem para medicoes espacadas em areas grandes wi fi atende a pontos com energia e cobertura redes cabeadas continuam preferidas quando o dado participa do controle da maquina e nao pode atrasar outro ponto e a seguranca cada sensor conectado e tambem uma porta de entrada separar a rede da producao da rede do escritorio trocar senhas de fabrica e manter os equipamentos atualizados sao cuidados basicos que ainda faltam em muitos projetos conhecimento perto de casa o estado conta com uma rede de formacao e pesquisa que pode apoiar quem esta comecando com universidades publicas campi da utfpr em varias regioes unidades do senai e o tecpar para uma empresa pequena um projeto com alunos e professores pode ser um modo acessivel de testar uma ideia antes de comprar equipamentos comecar pela pergunta quem ja passou pela implantacao costuma dar o mesmo conselho o projeto deve nascer de uma pergunta e nao de um catalogo por que a camara tres consome mais que as outras em que turno a linha perde mais tempo qual motor vai falhar primeiro com a pergunta definida fica claro o que medir com que frequencia e quem precisa receber a resposta o sensor e a parte mais visivel do projeto mas o resultado aparece quando alguem muda uma decisao por causa dele",
+   "veiculo": ""
+  },
+  {
+   "id": 4,
+   "slug": "conta-de-luz-da-fabrica-esconde-desperdicios-que-podem-ser-corrigidos-sem-obra",
+   "titulo": "Conta de luz da fábrica esconde desperdícios que podem ser corrigidos sem obra",
+   "linha_fina": "Vazamentos de ar, motores superdimensionados e máquinas ligadas sem produzir estão entre os primeiros itens a verificar",
+   "autor": "Redação",
+   "categoria_id": 3,
+   "corpo": "Em muitas indústrias, a conta de energia chega, é paga e vai para o arquivo. O valor total chama a atenção quando sobe, mas raramente alguém consegue dizer qual setor puxou o aumento. Sem essa resposta, a eficiência energética vira campanha de apagar a luz.\n\nHá ganhos relevantes em medidas que não exigem reforma nem troca imediata de equipamentos. O ponto de partida é entender para onde a energia vai.\n\n## Ler a fatura com atenção\n\nA conta de um consumidor industrial traz mais do que o consumo em quilowatt-hora. Três itens merecem análise todo mês:\n\n- **Demanda contratada:** contratar acima do necessário significa pagar por capacidade que não se usa. Contratar abaixo gera cobrança por ultrapassagem.\n- **Consumo no horário de ponta:** nas modalidades horárias, a energia custa mais em algumas horas do dia. Deslocar um processo pode reduzir a conta sem produzir menos.\n- **Energia reativa:** quando o fator de potência fica abaixo do limite regulatório, aparece uma cobrança extra, que em geral se resolve com correção adequada.\n\n## Ar comprimido, o vilão silencioso\n\nProduzir ar comprimido gasta muita energia, e a rede costuma ter vazamentos que ninguém ouve por causa do ruído da fábrica. Uma inspeção no domingo, com tudo parado e o compressor ligado, revela o tamanho do problema: se ele continua entrando em carga sem nenhum uso, o ar está escapando.\n\nTambém vale conferir a pressão. É comum a rede inteira trabalhar acima do necessário para atender a um único equipamento mais exigente.\n\n## Motores no tamanho certo\n\nMotores elétricos estão em bombas, esteiras, ventiladores e prensas. Quando um deles opera muito abaixo da capacidade, perde eficiência. Na hora da queima, a decisão entre rebobinar e trocar deve considerar o custo da energia ao longo dos anos, e não só o preço da oficina.\n\nEm cargas que variam, como bombas e ventiladores, o inversor de frequência ajusta a velocidade à necessidade. A economia depende do regime de trabalho e precisa ser calculada caso a caso.\n\n## Máquina ligada não é máquina produzindo\n\nQuanto a fábrica consome às três da manhã de domingo? Essa é uma das perguntas mais úteis para começar. O consumo fora do horário produtivo mostra equipamentos esquecidos, aquecimento antecipado demais e sistemas auxiliares que nunca desligam.\n\nMedidores instalados por setor, ou mesmo em alguns quadros elétricos principais, permitem comparar turnos e linhas. Com o dado em mãos, a conversa deixa de ser sobre opinião.\n\n## Transformar em rotina\n\nPara empresas que desejam estruturar o tema, a norma ISO 50001 oferece um modelo de gestão de energia baseado em metas, medição e revisão periódica. A certificação é opcional, e o método serve também para quem não pretende buscar o selo.\n\nUm roteiro possível para os primeiros 90 dias:\n\n1. Reunir as 12 últimas faturas e montar o histórico.\n2. Medir o consumo em horário sem produção.\n3. Fazer a caça a vazamentos de ar comprimido.\n4. Escolher um indicador simples, como quilowatt-hora por tonelada ou por peça.\n5. Publicar o resultado todo mês em local visível.\n\nO indicador por unidade produzida é o que permite uma comparação justa. Quando a produção cresce, a conta sobe, e isso não significa desperdício. O sinal de alerta é gastar mais energia para fazer a mesma peça.",
+   "imagem": "/static/img/capas/energia-fabrica.jpg",
+   "imagem_legenda": "Eletricista trabalha em painel de controle nos Estados Unidos, em imagem ilustrativa. Foto recortada: MTA Capital Construction Mega Projects, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Removing_existing_control_wires_in_a_SCADA_%28Supervisory_Control_And_Data_Acquisition%29_cabinet_in_preparation_for_relocation._SCADA_allows_LIRR_to_remotely_control_rail_operations._05-15-2019_%2847870965771%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)",
+   "publicado": 1,
+   "destaque": 0,
+   "publicado_em": "2026-12-14T23:24:21Z",
+   "atualizado_em": "2026-12-18T03:24:21Z",
+   "busca": "conta de luz da fabrica esconde desperdicios que podem ser corrigidos sem obra vazamentos de ar motores superdimensionados e maquinas ligadas sem produzir estao entre os primeiros itens a verificar redacao em muitas industrias a conta de energia chega e paga e vai para o arquivo o valor total chama a atencao quando sobe mas raramente alguem consegue dizer qual setor puxou o aumento sem essa resposta a eficiencia energetica vira campanha de apagar a luz ha ganhos relevantes em medidas que nao exigem reforma nem troca imediata de equipamentos o ponto de partida e entender para onde a energia vai ler a fatura com atencao a conta de um consumidor industrial traz mais do que o consumo em quilowatt hora tres itens merecem analise todo mes demanda contratada contratar acima do necessario significa pagar por capacidade que nao se usa contratar abaixo gera cobranca por ultrapassagem consumo no horario de ponta nas modalidades horarias a energia custa mais em algumas horas do dia deslocar um processo pode reduzir a conta sem produzir menos energia reativa quando o fator de potencia fica abaixo do limite regulatorio aparece uma cobranca extra que em geral se resolve com correcao adequada ar comprimido o vilao silencioso produzir ar comprimido gasta muita energia e a rede costuma ter vazamentos que ninguem ouve por causa do ruido da fabrica uma inspecao no domingo com tudo parado e o compressor ligado revela o tamanho do problema se ele continua entrando em carga sem nenhum uso o ar esta escapando tambem vale conferir a pressao e comum a rede inteira trabalhar acima do necessario para atender a um unico equipamento mais exigente motores no tamanho certo motores eletricos estao em bombas esteiras ventiladores e prensas quando um deles opera muito abaixo da capacidade perde eficiencia na hora da queima a decisao entre rebobinar e trocar deve considerar o custo da energia ao longo dos anos e nao so o preco da oficina em cargas que variam como bombas e ventiladores o inversor de frequencia ajusta a velocidade a necessidade a economia depende do regime de trabalho e precisa ser calculada caso a caso maquina ligada nao e maquina produzindo quanto a fabrica consome as tres da manha de domingo essa e uma das perguntas mais uteis para comecar o consumo fora do horario produtivo mostra equipamentos esquecidos aquecimento antecipado demais e sistemas auxiliares que nunca desligam medidores instalados por setor ou mesmo em alguns quadros eletricos principais permitem comparar turnos e linhas com o dado em maos a conversa deixa de ser sobre opiniao transformar em rotina para empresas que desejam estruturar o tema a norma iso 50001 oferece um modelo de gestao de energia baseado em metas medicao e revisao periodica a certificacao e opcional e o metodo serve tambem para quem nao pretende buscar o selo um roteiro possivel para os primeiros 90 dias 1 reunir as 12 ultimas faturas e montar o historico 2 medir o consumo em horario sem producao 3 fazer a caca a vazamentos de ar comprimido 4 escolher um indicador simples como quilowatt hora por tonelada ou por peca 5 publicar o resultado todo mes em local visivel o indicador por unidade produzida e o que permite uma comparacao justa quando a producao cresce a conta sobe e isso nao significa desperdicio o sinal de alerta e gastar mais energia para fazer a mesma peca",
+   "veiculo": ""
+  },
+  {
+   "id": 5,
+   "slug": "antes-da-inteligencia-artificial-fabricas-precisam-arrumar-a-casa-dos-dados",
+   "titulo": "Antes da inteligência artificial, fábricas precisam arrumar a casa dos dados",
+   "linha_fina": "Planilhas paralelas, cadastros repetidos e apontamentos feitos de memória comprometem qualquer projeto digital",
+   "autor": "Redação",
+   "categoria_id": 2,
+   "corpo": "A reunião de segunda-feira começa com um desacordo. A produção diz que entregou um número, a qualidade tem outro e o financeiro trabalha com um terceiro. Cada área tem sua planilha, e todas parecem corretas. Antes de discutir inteligência artificial, muitas indústrias precisam resolver essa conversa.\n\nSistemas de análise, por mais avançados que sejam, aprendem com o que recebem. Se o registro de parada é preenchido no fim do turno, de memória, a conclusão virá com o mesmo defeito.\n\n## Onde os dados se perdem\n\nOs problemas mais frequentes são conhecidos de quem vive a rotina industrial:\n\n- **Cadastro duplicado:** a mesma peça aparece com três códigos e o estoque nunca bate.\n- **Motivo genérico:** metade das paradas é registrada como \"outros\".\n- **Horário aproximado:** tudo começa e termina em hora cheia.\n- **Dado preso:** a informação está na máquina, mas ninguém consegue extrair.\n- **Dependência de uma pessoa:** só um funcionário entende a planilha principal.\n\nNenhum deles se resolve com a compra de um novo sistema. Na maioria das vezes, o novo sistema herda a bagunça do anterior.\n\n## Um dono para cada informação\n\nO primeiro passo é definir responsáveis. Quem cria um código de produto? Quem pode alterar um tempo padrão? Quem confere o apontamento do turno? Sem essas respostas, a correção de hoje se desfaz na semana seguinte.\n\nDepois, é preciso combinar o significado das palavras. Setup começa quando a última peça boa sai ou quando o operador inicia a troca? Refugo inclui a peça retrabalhada? Duas linhas que respondem de formas diferentes não podem ser comparadas.\n\n## Registrar na hora e com pouco esforço\n\nUm bom apontamento leva segundos. Listas curtas de motivos, leitura de código de barras e coleta automática do estado da máquina reduzem a digitação e o erro. Se o operador precisa preencher 15 campos para registrar uma parada de dois minutos, o registro não vai acontecer.\n\nTambém é importante devolver a informação a quem a produz. Quando o operador vê o resultado do turno no painel e percebe que o problema apontado foi resolvido, a qualidade do registro melhora.\n\n## Segurança e privacidade entram cedo\n\nDados de produção revelam volumes, custos e clientes. Definir quem acessa o quê, manter cópias de segurança e testar a recuperação são tarefas básicas. Se houver informação que identifique pessoas, como produtividade individual, a Lei Geral de Proteção de Dados exige finalidade clara e transparência.\n\n## O teste das três perguntas\n\nPara saber se a empresa está pronta para um projeto de análise avançada, vale tentar responder, com dados e em menos de dez minutos:\n\n1. Qual foi a principal causa de parada no mês passado?\n2. Quanto tempo leva, em média, a troca de produto na linha mais importante?\n3. Qual item teve mais refugo, e em que etapa?\n\nSe as respostas aparecem rápido e todos concordam com elas, a base está firme. Se a busca vira uma tarde inteira de telefonemas, o melhor investimento do trimestre já está definido, e ele custa mais disciplina do que tecnologia.",
+   "imagem": "/static/img/capas/dados-fabrica.jpg",
+   "imagem_legenda": "Operador em máquina CNC para madeira. Foto recortada: Elma Verhouden, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CNC_machine.jpg), domínio público",
+   "publicado": 1,
+   "destaque": 0,
+   "publicado_em": "2026-12-13T22:24:21Z",
+   "atualizado_em": "2026-12-18T03:24:21Z",
+   "busca": "antes da inteligencia artificial fabricas precisam arrumar a casa dos dados planilhas paralelas cadastros repetidos e apontamentos feitos de memoria comprometem qualquer projeto digital redacao a reuniao de segunda feira comeca com um desacordo a producao diz que entregou um numero a qualidade tem outro e o financeiro trabalha com um terceiro cada area tem sua planilha e todas parecem corretas antes de discutir inteligencia artificial muitas industrias precisam resolver essa conversa sistemas de analise por mais avancados que sejam aprendem com o que recebem se o registro de parada e preenchido no fim do turno de memoria a conclusao vira com o mesmo defeito onde os dados se perdem os problemas mais frequentes sao conhecidos de quem vive a rotina industrial cadastro duplicado a mesma peca aparece com tres codigos e o estoque nunca bate motivo generico metade das paradas e registrada como outros horario aproximado tudo comeca e termina em hora cheia dado preso a informacao esta na maquina mas ninguem consegue extrair dependencia de uma pessoa so um funcionario entende a planilha principal nenhum deles se resolve com a compra de um novo sistema na maioria das vezes o novo sistema herda a bagunca do anterior um dono para cada informacao o primeiro passo e definir responsaveis quem cria um codigo de produto quem pode alterar um tempo padrao quem confere o apontamento do turno sem essas respostas a correcao de hoje se desfaz na semana seguinte depois e preciso combinar o significado das palavras setup comeca quando a ultima peca boa sai ou quando o operador inicia a troca refugo inclui a peca retrabalhada duas linhas que respondem de formas diferentes nao podem ser comparadas registrar na hora e com pouco esforco um bom apontamento leva segundos listas curtas de motivos leitura de codigo de barras e coleta automatica do estado da maquina reduzem a digitacao e o erro se o operador precisa preencher 15 campos para registrar uma parada de dois minutos o registro nao vai acontecer tambem e importante devolver a informacao a quem a produz quando o operador ve o resultado do turno no painel e percebe que o problema apontado foi resolvido a qualidade do registro melhora seguranca e privacidade entram cedo dados de producao revelam volumes custos e clientes definir quem acessa o que manter copias de seguranca e testar a recuperacao sao tarefas basicas se houver informacao que identifique pessoas como produtividade individual a lei geral de protecao de dados exige finalidade clara e transparencia o teste das tres perguntas para saber se a empresa esta pronta para um projeto de analise avancada vale tentar responder com dados e em menos de dez minutos 1 qual foi a principal causa de parada no mes passado 2 quanto tempo leva em media a troca de produto na linha mais importante 3 qual item teve mais refugo e em que etapa se as respostas aparecem rapido e todos concordam com elas a base esta firme se a busca vira uma tarde inteira de telefonemas o melhor investimento do trimestre ja esta definido e ele custa mais disciplina do que tecnologia",
+   "veiculo": ""
+  },
+  {
+   "id": 6,
+   "slug": "empresa-de-tecnologia-industrial-nascida-na-suecia-aposta-em-rebranding-e-sociedades-no-ca",
+   "titulo": "Empresa de tecnologia industrial nascida na Suécia aposta em rebranding e sociedades no Canadá e no Brasil para se estabelecer nas Américas",
+   "linha_fina": "Fundada na Suécia e sediada em Curitiba, a Hyperlink renova a identidade e entra em sociedades nos dois países no momento em que Ottawa e Brasília abrem negociações de livre comércio",
+   "autor": "Redação",
+   "categoria_id": 3,
+   "corpo": "A Hyperlink, empresa de tecnologia industrial que diz ter sido fundada na Suécia e hoje tem sede em Curitiba, está mudando de marca e formando sociedades no Canadá e no Brasil. O objetivo, segundo a companhia, é expandir a operação e se estabelecer nas Américas.\n\nA empresa desenvolve sistemas de inteligência artificial, sensores e automação para fábricas, com foco em manutenção preditiva e eficiência industrial. Na prática, isso significa ler sinais como a vibração de um motor e avisar a equipe de manutenção antes que a máquina pare.\n\n## Dois países, um plano\n\nA estratégia tem duas partes. A primeira é o rebranding, que pretende dar à companhia uma identidade única, válida para clientes de mercados diferentes. A segunda é um conjunto de sociedades, com o Canadá como porta de entrada no norte e o Brasil como base no sul.\n\nPara quem vende tecnologia a fábricas, ter um sócio local faz diferença. Sensores precisam ser instalados, calibrados e mantidos no lugar, e gerentes de planta preferem ter alguém por perto quando uma linha para. Dividir a propriedade do negócio é uma forma de construir essa presença sem começar do zero em cada mercado.\n\n## Momento favorável para o comércio\n\nO movimento acontece enquanto os dois governos se aproximam. Em 15 de dezembro, Canadá e Brasil [anunciaram negociações para um acordo bilateral de livre comércio](https://www.aljazeera.com/news/2026/12/15/canada-announces-free-trade-deal-negotiations-with-brazil) durante a cúpula do G20, na Flórida. Em declaração conjunta, disseram que o acordo buscaria ampliar o acesso a mercados e promover o comércio e o investimento entre os dois países.\n\nNada foi assinado, e conversas desse tipo levam tempo. Mesmo assim, o anúncio coloca o corredor entre Canadá e Brasil na agenda de empresas que antes olhavam para cada mercado em separado.\n\n## A demanda no chão de fábrica\n\nNo Brasil, o mercado avança rápido. Segundo o [IBGE](https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-noticias/noticias/44551-de-2022-a-2024-percentual-de-empresas-industriais-utilizando-inteligencia-artificial-subiu-de-16-9-para-41-9), a parcela de empresas industriais com 100 ou mais empregados que usam inteligência artificial subiu de 16,9% em 2022 para 41,9% em 2024.\n\nBoa parte desse uso ainda se concentra em áreas como administração e vendas. A produção e a manutenção, onde a Hyperlink atua, têm mais terreno a percorrer.\n\n## O que observar\n\nAs informações fornecidas para esta matéria não incluíram os nomes dos sócios, o valor dos negócios nem a data de lançamento da nova marca. Esses detalhes vão mostrar com que rapidez o plano sai do anúncio e chega à operação.\n\nO teste mais difícil vem depois. Entrar em um mercado exige um contrato. Permanecer nele exige assistência, equipe local e resultados que o cliente consiga medir nas próprias máquinas.\n\n---\n\n**Sobre esta matéria:** produzida pela redação do Portal Diário + Paraná com informações fornecidas pela Hyperlink Tecnologia. Site: [site.hyperlinktecnologia.online](https://site.hyperlinktecnologia.online).",
+   "imagem": "/static/img/capas/toronto-americas.jpg",
+   "imagem_legenda": "Toronto, a maior cidade do Canadá, em imagem ilustrativa. Foto: Maksim Sokolov, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Toronto_skyline_viewed_from_Trillium_Park.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)",
+   "publicado": 1,
+   "destaque": 0,
+   "publicado_em": "2026-12-18T16:50:32Z",
+   "atualizado_em": "2026-12-18T18:20:56Z",
+   "busca": "empresa de tecnologia industrial nascida na suecia aposta em rebranding e sociedades no canada e no brasil para se estabelecer nas americas fundada na suecia e sediada em curitiba a hyperlink renova a identidade e entra em sociedades nos dois paises no momento em que ottawa e brasilia abrem negociacoes de livre comercio redacao a hyperlink empresa de tecnologia industrial que diz ter sido fundada na suecia e hoje tem sede em curitiba esta mudando de marca e formando sociedades no canada e no brasil o objetivo segundo a companhia e expandir a operacao e se estabelecer nas americas a empresa desenvolve sistemas de inteligencia artificial sensores e automacao para fabricas com foco em manutencao preditiva e eficiencia industrial na pratica isso significa ler sinais como a vibracao de um motor e avisar a equipe de manutencao antes que a maquina pare dois paises um plano a estrategia tem duas partes a primeira e o rebranding que pretende dar a companhia uma identidade unica valida para clientes de mercados diferentes a segunda e um conjunto de sociedades com o canada como porta de entrada no norte e o brasil como base no sul para quem vende tecnologia a fabricas ter um socio local faz diferenca sensores precisam ser instalados calibrados e mantidos no lugar e gerentes de planta preferem ter alguem por perto quando uma linha para dividir a propriedade do negocio e uma forma de construir essa presenca sem comecar do zero em cada mercado momento favoravel para o comercio o movimento acontece enquanto os dois governos se aproximam em 15 de dezembro canada e brasil anunciaram negociacoes para um acordo bilateral de livre comercio https www aljazeera com news 2026 12 15 canada announces free trade deal negotiations with brazil durante a cupula do g20 na florida em declaracao conjunta disseram que o acordo buscaria ampliar o acesso a mercados e promover o comercio e o investimento entre os dois paises nada foi assinado e conversas desse tipo levam tempo mesmo assim o anuncio coloca o corredor entre canada e brasil na agenda de empresas que antes olhavam para cada mercado em separado a demanda no chao de fabrica no brasil o mercado avanca rapido segundo o ibge https agenciadenoticias ibge gov br agencia noticias 2012 agencia noticias noticias 44551 de 2022 a 2024 percentual de empresas industriais utilizando inteligencia artificial subiu de 16 9 para 41 9 a parcela de empresas industriais com 100 ou mais empregados que usam inteligencia artificial subiu de 16 9 em 2022 para 41 9 em 2024 boa parte desse uso ainda se concentra em areas como administracao e vendas a producao e a manutencao onde a hyperlink atua tem mais terreno a percorrer o que observar as informacoes fornecidas para esta materia nao incluiram os nomes dos socios o valor dos negocios nem a data de lancamento da nova marca esses detalhes vao mostrar com que rapidez o plano sai do anuncio e chega a operacao o teste mais dificil vem depois entrar em um mercado exige um contrato permanecer nele exige assistencia equipe local e resultados que o cliente consiga medir nas proprias maquinas sobre esta materia produzida pela redacao do portal diario parana com informacoes fornecidas pela hyperlink tecnologia site site hyperlinktecnologia online https site hyperlinktecnologia online",
+   "veiculo": ""
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{% extends "admin/base.html" %}
+{% block titulo %}Configurações{% endblock %}
+{% macro erro(c) %}{% if erros[c] %}<p class="erro" role="alert">{{ erros[c] }}</p>{% endif %}{% endmacro %}
+{% macro cor(c, rotulo) %}<div><label for="{{ c }}">{{ rotulo }}</label><div class="cor"><input type="color" value="{{ v[c] }}" data-cor="{{ c }}" aria-label="Escolher {{ rotulo|lower }}"><input id="{{ c }}" name="{{ c }}" value="{{ v[c] }}" maxlength="7"></div>{{ erro(c) }}</div>{% endmacro %}
+{% block conteudo %}
+<form method="post" enctype="multipart/form-data" class="estreito">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <div class="titulo"><h1>Configurações</h1></div>
+  <h2>Identidade</h2>
+  <label for="nome">Nome do portal</label><input id="nome" name="nome" value="{{ v.nome }}" required>{{ erro('nome') }}
+  <label for="slogan">Slogan</label><input id="slogan" name="slogan" value="{{ v.slogan }}">
+  <label for="idioma">Idioma da interface pública</label><select id="idioma" name="idioma">{% for c, n in idiomas.items() %}<option value="{{ c }}" {% if v.idioma == c %}selected{% endif %}>{{ n }}</option>{% endfor %}</select><small>Traduz menus, botões, datas e avisos. Matérias, categorias, slogan e textos institucionais ficam como foram escritos.</small>{{ erro('idioma') }}
+  <div class="dupla">{{ cor('cor_primaria', 'Cor primária') }}{{ cor('cor_destaque', 'Cor de destaque') }}{{ cor('cor_topo', 'Cor do topo') }}</div>
+  <label for="arquivo">Logotipo</label>{% if v.logo %}<div class="logo-atual"><img src="{{ v.logo }}" alt="Logotipo atual"></div>{% endif %}
+  <input id="arquivo" name="arquivo" type="file" accept="image/png,image/webp,image/jpeg"><small>Use PNG com fundo transparente: o logotipo fica sobre o topo do portal.</small>
+  <label for="logo">Endereço do logotipo</label><input id="logo" name="logo" value="{{ v.logo }}"><small>Deixe vazio para mostrar o nome do portal em texto.</small>{{ erro('logo') }}
+  <label for="arquivo_fundo">Imagem do topo</label><input id="arquivo_fundo" name="arquivo_fundo" type="file" accept="image/png,image/webp,image/jpeg">
+  <label for="fundo">Endereço da imagem do topo</label><input id="fundo" name="fundo" value="{{ v.fundo }}"><small>Deixe vazio para usar só a cor do topo.</small>{{ erro('fundo') }}
+  <h2>Conteúdo</h2>
+  <div><label for="cache_ttl_minutos">Renovar feeds a cada (minutos)</label><input id="cache_ttl_minutos" name="cache_ttl_minutos" type="number" min="5" max="1440" value="{{ v.cache_ttl_minutos }}">{{ erro('cache_ttl_minutos') }}</div>
+  <label for="termos_prioritarios">Assuntos com preferência na capa</label><textarea id="termos_prioritarios" name="termos_prioritarios" rows="4">{{ v.termos_prioritarios }}</textarea><small>Separe por vírgulas. Chamadas com estes termos aparecem primeiro.</small>
+  <label for="termos_locais">Lugares com preferência na capa</label><textarea id="termos_locais" name="termos_locais" rows="3">{{ v.termos_locais }}</textarea><small>Separe por vírgulas. Entre os assuntos preferidos, as chamadas que citam estes lugares vêm antes.</small>
+  <label for="termos_bloqueados">Assuntos bloqueados</label><textarea id="termos_bloqueados" name="termos_bloqueados" rows="3">{{ v.termos_bloqueados }}</textarea><small>Separe por vírgulas. Chamadas com estes termos não aparecem no portal.</small>
+  <h2>Textos institucionais</h2>
+  <p class="ajuda">Escreva {portal} onde o nome do portal deve aparecer. As páginas aceitam Markdown.</p>
+  <label for="rodape">Rodapé</label><textarea id="rodape" name="rodape" rows="4">{{ v.rodape }}</textarea>
+  <label for="pagina_sobre">Sobre o portal</label><textarea id="pagina_sobre" name="pagina_sobre" rows="10">{{ v.pagina_sobre }}</textarea>
+  <label for="pagina_expediente">Expediente e política editorial</label><textarea id="pagina_expediente" name="pagina_expediente" rows="10">{{ v.pagina_expediente }}</textarea>
+  <label for="email_contato">E-mail público de contato</label><input id="email_contato" name="email_contato" type="email" value="{{ v.email_contato }}"><small>Opcional. Aparece na página de contato.</small>
+  <button class="botao">Salvar configurações</button>
+</form>
+{% endblock %}

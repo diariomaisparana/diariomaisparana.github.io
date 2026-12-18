@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+{% block titulo %}{{ 'Editar matéria' if artigo_id else 'Nova matéria' }}{% endblock %}
+{% macro erro(c) %}{% if erros[c] %}<p class="erro" role="alert">{{ erros[c] }}</p>{% endif %}{% endmacro %}
+{% block conteudo %}
+<form method="post" enctype="multipart/form-data" data-rascunho>
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <div class="titulo"><h1>{{ 'Editar matéria' if artigo_id else 'Nova matéria' }}</h1>
+    {% if artigo_id %}<a href="{{ url_for('publico.artigo', slug=a.slug) }}" target="_blank" rel="noopener">Ver no portal</a>{% endif %}</div>
+  <div class="editor">
+    <div>
+      <label for="titulo">Título</label><input id="titulo" name="titulo" class="grande" value="{{ a.titulo or '' }}" maxlength="200" required>{{ erro('titulo') }}
+      <label for="linha_fina">Linha-fina</label><textarea id="linha_fina" name="linha_fina" rows="2" maxlength="400">{{ a.linha_fina or '' }}</textarea>
+      <div class="rotulo-linha"><label for="corpo">Texto</label>
+        <div class="ferramentas" role="toolbar" aria-label="Formatação">
+          <button type="button" data-md="## |">Intertítulo</button><button type="button" data-md="**|**"><b>Negrito</b></button>
+          <button type="button" data-md="*|*"><i>Itálico</i></button><button type="button" data-md="[|](https://)">Link</button>
+          <button type="button" data-md="- |">Lista</button><button type="button" data-md="> |">Citação</button>
+          <button type="button" data-previa="{{ url_for('admin.previa') }}" aria-pressed="false">Prévia</button>
+        </div></div>
+      <textarea id="corpo" name="corpo" rows="24" required>{{ a.corpo or '' }}</textarea>
+      <div id="previa" class="previa" hidden></div>{{ erro('corpo') }}
+    </div>
+    <aside>
+      <fieldset><legend>Publicação</legend>
+        <label class="marca"><input type="radio" name="publicado" value="0" {% if not a.publicado %}checked{% endif %}> Rascunho</label>
+        <label class="marca"><input type="radio" name="publicado" value="1" {% if a.publicado %}checked{% endif %}> Publicada</label>
+        <label class="marca"><input type="checkbox" name="destaque" {% if a.destaque %}checked{% endif %}> Manchete da capa</label>
+        <button class="botao">Salvar</button>
+      </fieldset>
+      <label for="categoria_id">Categoria</label>
+      <select id="categoria_id" name="categoria_id"><option value="">Sem categoria</option>{% for c in menu %}<option value="{{ c.id }}" {% if c.id == a.categoria_id %}selected{% endif %}>{{ c.nome }}</option>{% endfor %}</select>
+      <label for="autor">Autor</label><input id="autor" name="autor" value="{{ a.autor or '' }}">
+      <label for="arquivo">Imagem de capa</label>
+      {% if a.imagem %}<img class="miniatura" src="{{ a.imagem }}" alt="Capa atual">{% endif %}
+      <input id="arquivo" name="arquivo" type="file" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG ou WebP, até 8 MB.</small>
+      <label for="imagem">Ou endereço da imagem</label><input id="imagem" name="imagem" value="{{ a.imagem or '' }}" placeholder="https://">{{ erro('imagem') }}
+      <label for="imagem_legenda">Legenda e crédito</label><input id="imagem_legenda" name="imagem_legenda" value="{{ a.imagem_legenda or '' }}"><small>Aceita links em Markdown.</small>
+      <label for="slug">Endereço da página</label><input id="slug" name="slug" value="{{ a.slug or '' }}" placeholder="Criado a partir do título">
+    </aside>
+  </div>
+</form>
+{% endblock %}

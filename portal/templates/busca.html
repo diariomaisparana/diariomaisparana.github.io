@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% import "_partes.html" as p with context %}
+{% block titulo %}{{ t('Busca') }}{% if consulta %}: {{ consulta }}{% endif %} | {{ cfg.nome }}{% endblock %}
+{% block conteudo %}
+<div class="largura pagina-lista">
+  <h1>{% if consulta %}{{ t('Resultados para') }} “{{ consulta }}”{% else %}{{ t('Busca') }}{% endif %}</h1>
+  {% if estatico %}<p class="chamada-total" role="status" data-indice="{{ url_for('publico.capa') }}busca.json" data-titulo="{{ t('Resultados para') }}" data-um="{{ t('resultado') }}" data-varios="{{ t('resultados') }}" data-nada="{{ t('Nada encontrado. Tente menos palavras ou um termo mais geral, como “indústria” ou “energia”.') }}" data-falha="{{ t('Não foi possível concluir') }}">{{ t('Digite um assunto no campo de busca, no topo da página.') }}</p>
+  <div class="fila" hidden></div>
+  {% elif not consulta %}<p class="vazio">{{ t('Digite um assunto no campo de busca, no topo da página.') }}</p>
+  {% elif not chamadas %}<p class="vazio">{{ t('Nada encontrado. Tente menos palavras ou um termo mais geral, como “indústria” ou “energia”.') }}</p>
+  {% else %}<p class="chamada-total">{{ chamadas|length }} {{ t('resultado' if chamadas|length == 1 else 'resultados') }}</p>
+  <div class="fila">{% for n in chamadas %}{{ p.chamada(n, nivel=2) }}{% endfor %}</div>{% endif %}
+</div>
+{% endblock %}

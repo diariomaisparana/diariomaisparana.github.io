@@ -1,0 +1,23 @@
+{# Blocos reutilizados. Importe "with context", porque a chamada usa cfg. #}
+
+{% macro foto(imagem, rotulo, rotulo2='', prioridade=false) %}
+<div class="foto">
+  <span class="foto-reserva" aria-hidden="true"><b>{{ rotulo }}</b>{% if rotulo2 %}<i>{{ rotulo2 }}</i>{% endif %}</span>
+  {% if imagem %}<img src="{{ imagem }}" alt="" referrerpolicy="no-referrer" decoding="async" {% if not prioridade %}loading="lazy"{% endif %}>{% endif %}
+</div>
+{% endmacro %}
+
+{# Uma chamada só para todo o portal, sempre em outra aba: com slug, a matéria é nossa; sem slug, abre no site de origem. #}
+{% macro chamada(n, com_foto=true, com_resumo=true, nivel=3, prioridade=false) %}
+{% set veiculo = n.veiculo or cfg.nome %}
+{% set data = n.publicado_em if n.slug else n.publicada_em %}
+{% set resumo = n.linha_fina if n.slug else n.resumo %}
+<article class="chamada{% if not com_foto %} chamada-texto{% endif %}">
+  <a href="{{ url_for('publico.artigo', slug=n.slug) if n.slug else n.link }}" target="_blank" rel="{{ 'noopener' if n.slug else 'noopener noreferrer' }}">
+    {% if com_foto %}{{ foto(n.imagem, veiculo, n.categoria or '', prioridade) }}{% endif %}
+    <p class="fonte"><b>{{ veiculo }}</b>{% if data %}<time datetime="{{ data }}">{{ data|relativo }}</time>{% endif %}</p>
+    <h{{ nivel }}>{{ n.titulo }}{% if not n.slug %}<svg class="sai" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 1h8v8M11 1 1.5 10.5"/></svg><span class="oculto"> ({{ t('abre no site') }} {{ veiculo }})</span>{% else %}<span class="oculto"> ({{ t('abre em outra aba') }})</span>{% endif %}</h{{ nivel }}>
+    {% if com_resumo and resumo %}<p class="resumo">{{ resumo }}</p>{% endif %}
+  </a>
+</article>
+{% endmacro %}

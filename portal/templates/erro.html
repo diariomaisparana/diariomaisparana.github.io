@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }} | {{ cfg.nome }}{% endblock %}
+{% block conteudo %}
+<div class="materia"><header><h1>{{ titulo }}</h1><p class="linha-fina">{{ mensagem }}</p></header>
+<p><a class="botao" href="{{ url_for('publico.capa') }}">{{ t('Ir para a capa') }}</a></p></div>
+{% endblock %}

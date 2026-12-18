@@ -1,0 +1,16 @@
+{% extends "admin/base.html" %}
+{% block titulo %}{{ 'Editar fonte' if fonte_id else 'Nova fonte' }}{% endblock %}
+{% block conteudo %}
+<div class="titulo"><h1>{{ 'Editar fonte' if fonte_id else 'Nova fonte' }}</h1></div>
+<form method="post" class="estreito">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
+  <label for="nome">Nome do veículo</label><input id="nome" name="nome" value="{{ f.nome or '' }}" required><small>É o nome que aparece no selo das chamadas.</small>
+  <label for="url">Endereço do feed</label><input id="url" name="url" type="url" value="{{ f.url or '' }}" placeholder="https://" required>
+  <small>Para o Google Notícias, troque as palavras após q= em: https://news.google.com/rss/search?q=industria+energia+when:7d&amp;hl=pt-BR&amp;gl=BR&amp;ceid=BR:pt-419</small>
+  <label for="categoria_id">Categoria</label>
+  <select id="categoria_id" name="categoria_id"><option value="">Sem categoria</option>{% for c in menu %}<option value="{{ c.id }}" {% if c.id == f.categoria_id %}selected{% endif %}>{{ c.nome }}</option>{% endfor %}</select>
+  <label class="marca"><input type="checkbox" name="ativa" {% if f.ativa %}checked{% endif %}> Fonte ativa</label>
+  <button class="botao">Salvar fonte</button>
+</form>
+{% endblock %}
