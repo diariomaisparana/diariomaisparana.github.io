@@ -38,7 +38,7 @@
 <section class="secao" aria-labelledby="t-leia">
   <div class="largura">
     <div class="cabeca"><h2 id="t-leia">{{ t('Leia também') }}</h2></div>
-    <div class="grade grade-3">{% for r in relacionados %}{{ p.chamada(r) }}{% endfor %}</div>
+    <div class="grade grade-3">{% for r in relacionados %}{{ p.chamada(r, com_resumo=false) }}{% endfor %}</div>
   </div>
 </section>
 {% endif %}
