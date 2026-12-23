@@ -17,9 +17,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
   <script src="{{ url_for('static', filename='js/imagens.js') }}"></script>
-  <style>:root{--primaria:{{ tema.primaria }};--sobre-primaria:{{ tema.sobre_primaria }};--destaque:{{ tema.destaque }};--sobre-destaque:{{ tema.sobre_destaque }};--topo:{{ tema.topo }};--sobre-topo:{{ tema.sobre_topo }}}</style>
+  <style>{{ folha() }}
+:root{--primaria:{{ tema.primaria }};--sobre-primaria:{{ tema.sobre_primaria }};--detalhe-topo:{{ tema.destaque }};--sobre-detalhe:{{ tema.sobre_destaque }};--fundo-topo:{{ tema.topo }};--texto-topo:{{ tema.sobre_topo }}}</style>
 </head>
 <body{% if estatico %} data-estatico{% endif %}>
 <a class="pular" href="#conteudo">{{ t('Ir para o conteúdo') }}</a>

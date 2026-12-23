@@ -294,7 +294,7 @@ def _razao(cor, outra):
 
 def _contraste(cor):
     """Preto ou branco, o que tiver melhor contraste sobre a cor (WCAG)."""
-    return "#ffffff" if _razao(cor, "#ffffff") >= _razao(cor, "#000000") else "#10151f"
+    return "#ffffff" if _razao(cor, "#ffffff") >= _razao(cor, "#000000") else "#000000"
 
 
 def _legivel(cor, fundo):

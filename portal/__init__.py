@@ -1,9 +1,11 @@
 import logging
+import re
 from datetime import datetime
 from hashlib import md5
 from pathlib import Path
 
 from flask import Flask, g, render_template, request
+from markupsafe import Markup
 
 import config as configuracao
 
@@ -69,6 +71,10 @@ def create_app(sobrescrever=None):
             return request.path if numero == 1 else f"{request.path}-{numero}"
         return f"?pagina={numero}"
 
+    def folha():
+        css = (Path(app.static_folder) / "css" / "site.css").read_text(encoding="utf-8")
+        return Markup(re.sub(r"/\*.*?\*/\s*|\n\s*", "", css, flags=re.S))
+
     @app.context_processor
     def globais():
         cfg = whitelabel.ler()
@@ -82,6 +88,7 @@ def create_app(sobrescrever=None):
             "canal_aberto": whitelabel.canal_aberto(),
             "adsense": publicidade.adsense(),
             "espaco": publicidade.espaco,
+            "folha": folha,
             "agora": datetime.now(FUSO),
             "idioma": idioma.atual(),
             "t": t,

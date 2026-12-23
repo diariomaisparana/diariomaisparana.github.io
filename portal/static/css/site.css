@@ -1,12 +1,17 @@
 /* As cores de marca chegam do painel, em variáveis definidas no <head>.
-   --topo é a cor do topo e da área da manchete; --destaque, a dos detalhes sobre ela. */
+   --fundo-topo é a cor do topo e da área da manchete; --texto-topo e --detalhe-topo, as dos textos sobre ela.
+   A folha vai dentro de cada página (ver base.html), para nunca se misturar com uma página de outra versão. */
 :root {
+  --fundo-topo: #fff;
+  --texto-topo: #000;
+  --detalhe-topo: var(--primaria);
+  --sobre-detalhe: var(--sobre-primaria);
   --tinta: #1c1c2e;
   --apoio: #5b5c72;
   --linha: #dfe0e8;
   --veu: color-mix(in srgb, var(--primaria) 7%, #fff);
-  --apoio-topo: color-mix(in srgb, var(--sobre-topo) 76%, var(--topo));
-  --linha-topo: color-mix(in srgb, var(--sobre-topo) 20%, transparent);
+  --apoio-topo: color-mix(in srgb, var(--texto-topo) 76%, var(--fundo-topo));
+  --linha-topo: color-mix(in srgb, var(--texto-topo) 20%, transparent);
   --sem: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serifa: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
@@ -16,7 +21,7 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; back
 main { flex: 1; }
 /* O mapa aparece só no topo e na manchete. As duas partes usam a mesma imagem, e a
    segunda começa onde a primeira parou, contando a altura do topo e do menu. */
-.mapa { position: relative; overflow: hidden; background: var(--topo); color: var(--sobre-topo); }
+.mapa { position: relative; overflow: hidden; background: var(--fundo-topo); color: var(--texto-topo); }
 .mapa > .largura { position: relative; z-index: 1; }
 .fundo { position: absolute; top: 0; left: 0; width: 100%; height: 1200px; max-width: none; object-fit: cover; object-position: 50% 30%; pointer-events: none; }
 .mapa-capa .fundo { top: -274px; }
@@ -27,7 +32,7 @@ ul { list-style: none; }
 img { max-width: 100%; display: block; }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 3px solid var(--primaria); outline-offset: 2px; border-radius: 2px; }
-.mapa :focus-visible { outline-color: var(--destaque); }
+.mapa :focus-visible { outline-color: var(--detalhe-topo); }
 .largura { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: 20px; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .pular { position: absolute; left: 12px; top: -60px; z-index: 20; background: #fff; color: var(--tinta); padding: 10px 16px; }
@@ -86,7 +91,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Chamada sobre o mapa */
 :is(.ultimas, .manchete) .fonte { color: var(--apoio-topo); }
-:is(.ultimas, .manchete) .fonte b { color: var(--destaque); }
+:is(.ultimas, .manchete) .fonte b { color: var(--detalhe-topo); }
 :is(.ultimas, .manchete) .sai { stroke: var(--apoio-topo); }
 
 /* Capa */
@@ -98,7 +103,7 @@ a { color: inherit; text-decoration: none; }
 .manchete h2 { grid-area: 2 / 1; position: relative; margin-top: -56px; padding: 18px 24px 22px; background: var(--primaria); color: var(--sobre-primaria); font-size: clamp(24px, 2.9vw, 37px); font-weight: 800; line-height: 1.16; letter-spacing: -.015em; }
 .manchete .sai { stroke: currentColor; width: .5em; height: .5em; }
 .manchete .fonte { grid-area: 3 / 1 / 4 / 3; margin: 16px 0 0; font-size: 14px; }
-.manchete .resumo { grid-area: 4 / 1 / 5 / 3; margin-top: 8px; font-size: 17px; line-height: 1.55; color: var(--sobre-topo); max-width: 66ch; }
+.manchete .resumo { grid-area: 4 / 1 / 5 / 3; margin-top: 8px; font-size: 17px; line-height: 1.55; color: var(--texto-topo); max-width: 66ch; }
 .manchete .foto-reserva { inset: 20px 24px auto; }
 .chamada-texto { padding: 14px 0; border-bottom: 1px solid var(--linha); }
 .ultimas .chamada-texto { border-color: var(--linha-topo); }
@@ -204,7 +209,7 @@ figcaption a { text-decoration: underline; text-underline-offset: 2px; }
 .corpo table { display: block; overflow-x: auto; border-collapse: collapse; font: 400 15px/1.5 var(--sem); }
 .corpo :is(th, td) { border-bottom: 1px solid var(--linha); padding: 8px 14px 8px 0; text-align: left; }
 .corpo pre { overflow-x: auto; background: var(--veu); padding: 16px; font-size: 15px; }
-.rascunho { background: var(--destaque); color: var(--sobre-destaque); padding: 10px 14px; margin-bottom: 24px; font-size: 15px; }
+.rascunho { background: var(--detalhe-topo); color: var(--sobre-detalhe); padding: 10px 14px; margin-bottom: 24px; font-size: 15px; }
 
 /* Formulário */
 .formulario { margin-top: 28px; display: grid; gap: 18px; }
