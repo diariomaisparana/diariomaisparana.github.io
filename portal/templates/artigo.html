@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% import "_partes.html" as p with context %}
-{% block titulo %}{{ a.titulo }} | {{ cfg.nome }}{% endblock %}
+{% from "_anuncio.html" import anuncio with context %}
+{% block titulo %}{{ a.titulo }} | {{ marca.nome }}{% endblock %}
 {% block meta %}
 {% set capa_abs = (request.url_root.rstrip('/') ~ a.imagem) if a.imagem and a.imagem.startswith('/') else a.imagem %}
 <meta name="description" content="{{ a.linha_fina }}">
@@ -11,17 +12,18 @@
 {% if capa_abs %}<meta property="og:image" content="{{ capa_abs }}"><meta name="twitter:card" content="summary_large_image">{% endif %}
 <link rel="canonical" href="{{ endereco }}">
 {% if not a.publicado %}<meta name="robots" content="noindex">{% endif %}
-<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a.titulo, "description": a.linha_fina, "datePublished": a.publicado_em, "dateModified": a.atualizado_em, "image": capa_abs, "author": {"@type": "Organization" if a.autor.startswith("Redação") else "Person", "name": t(a.autor)}, "publisher": {"@type": "Organization", "name": cfg.nome}, "mainEntityOfPage": endereco}|tojson }}</script>
+<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "NewsArticle", "headline": a.titulo, "description": a.linha_fina, "datePublished": a.publicado_em, "dateModified": a.atualizado_em, "image": capa_abs, "author": {"@type": "Organization" if a.autor.startswith("Redação") else "Person", "name": t(a.autor)}, "publisher": {"@type": "Organization", "name": marca.nome}, "mainEntityOfPage": endereco}|tojson }}</script>
 {% endblock %}
 {% block conteudo %}
 <article class="materia">
   {% if not a.publicado %}<p class="rascunho">{{ t('Rascunho. Só você, conectado ao painel, vê esta página.') }}</p>{% endif %}
   <header>
+    {% if a.patrocinador %}<p class="pago">{{ t('Conteúdo patrocinado por') }} {{ a.patrocinador }}</p>{% endif %}
     {% if a.categoria %}<p class="selo"><a href="{{ url_for('publico.categoria', slug=a.categoria_slug) }}">{{ a.categoria }}</a></p>{% endif %}
     <h1>{{ a.titulo }}</h1>
     {% if a.linha_fina %}<p class="linha-fina">{{ a.linha_fina }}</p>{% endif %}
     <div class="credito">
-      <p><b>{{ a.veiculo or cfg.nome }}</b><span>{{ t('Por') }} {{ t(a.autor) }}</span><span>{% if a.publicado_em %}<time datetime="{{ a.publicado_em }}">{{ a.publicado_em|data_extensa }}</time>, {% endif %}{{ minutos }} {{ t('min de leitura') }}</span></p>
+      <p><b>{{ a.veiculo or marca.nome }}</b><span>{{ t('Por') }} {{ t(a.autor) }}</span><span>{% if a.publicado_em %}<time datetime="{{ a.publicado_em }}">{{ a.publicado_em|data_extensa }}</time>, {% endif %}{{ minutos }} {{ t('min de leitura') }}</span></p>
       <div class="partilha" aria-label="{{ t('Compartilhar') }}">
         <a href="https://wa.me/?text={{ (a.titulo ~ ' ' ~ endereco)|urlencode }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ endereco|urlencode }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -32,7 +34,11 @@
   {% if a.imagem %}
   <figure class="capa"><img src="{{ a.imagem }}" alt="" referrerpolicy="no-referrer">{% if a.imagem_legenda %}<figcaption>{{ a.imagem_legenda|markdown|safe }}</figcaption>{% endif %}</figure>
   {% endif %}
-  <div class="corpo">{{ a.corpo|markdown|safe }}</div>
+  {# Conteúdo pago por uma empresa não recebe anúncio de outra #}
+  <div class="corpo">{{ partes[0]|safe }}</div>
+  {% if partes[1] %}{% if not a.patrocinador %}{{ anuncio(1, materia=true) }}{% endif %}
+  <div class="corpo">{{ partes[1]|safe }}</div>{% endif %}
+  {% if not a.patrocinador %}{{ anuncio(2 if partes[1] else 1, materia=true) }}{% endif %}
 </article>
 {% if relacionados %}
 <section class="secao" aria-labelledby="t-leia">

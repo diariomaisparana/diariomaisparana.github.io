@@ -1,0 +1,20 @@
+{% extends "admin/base.html" %}
+{% block titulo %}{{ 'Editar anúncio' if anuncio_id else 'Novo anúncio' }}{% endblock %}
+{% macro erro(c) %}{% if erros[c] %}<p class="erro" role="alert">{{ erros[c] }}</p>{% endif %}{% endmacro %}
+{% block conteudo %}
+<div class="titulo"><h1>{{ 'Editar anúncio' if anuncio_id else 'Novo anúncio' }}</h1></div>
+<form method="post" enctype="multipart/form-data" class="estreito">
+  <input type="hidden" name="csrf" value="{{ csrf() }}">
+  <label for="anunciante">Anunciante</label><input id="anunciante" name="anunciante" value="{{ a.anunciante or '' }}" required><small>Só para o seu controle, mas vai para o repositório público do portal.</small>{{ erro('anunciante') }}
+  <label for="link">Link do anúncio</label><input id="link" name="link" type="url" value="{{ a.link or '' }}" placeholder="https://" required>{{ erro('link') }}
+  <label for="descricao">Texto da imagem</label><input id="descricao" name="descricao" value="{{ a.descricao or '' }}" maxlength="160" required><small>Lido por quem usa leitor de tela e exibido se a imagem falhar. Repita a frase principal do banner.</small>{{ erro('descricao') }}
+  <label for="arquivo">Imagem</label>{% if a.imagem %}<img class="miniatura" src="{{ a.imagem }}" alt="Imagem atual">{% endif %}
+  <input id="arquivo" name="arquivo" type="file" accept="image/jpeg,image/png,image/webp"><small>Tamanho recomendado: 970 x 250. JPG, PNG ou WebP, sem animação.</small>{{ erro('imagem') }}
+  <label for="arquivo_celular">Imagem para celular</label>{% if a.imagem_celular %}<img class="miniatura" src="{{ a.imagem_celular }}" alt="Imagem atual para celular">{% endif %}
+  <input id="arquivo_celular" name="arquivo_celular" type="file" accept="image/jpeg,image/png,image/webp"><small>Opcional, 600 x 500. Sem ela, a imagem grande encolhe e o texto pode ficar pequeno.</small>{{ erro('imagem_celular') }}
+  <label for="onde">Onde aparece</label><select id="onde" name="onde">{% for valor, rotulo in lugares.items() %}<option value="{{ valor }}" {% if a.onde == valor %}selected{% endif %}>{{ rotulo }}</option>{% endfor %}</select>
+  <div class="dupla"><div><label for="inicio">Início</label><input id="inicio" name="inicio" type="date" value="{{ a.inicio or '' }}"></div><div><label for="fim">Último dia</label><input id="fim" name="fim" type="date" value="{{ a.fim or '' }}"></div></div>{{ erro('fim') }}
+  <label class="marca"><input type="checkbox" name="ativo" {% if a.ativo %}checked{% endif %}> Anúncio ativo</label>
+  <button class="botao">Salvar anúncio</button>
+</form>
+{% endblock %}

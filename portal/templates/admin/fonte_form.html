@@ -10,6 +10,8 @@
   <small>Para o Google Notícias, troque as palavras após q= em: https://news.google.com/rss/search?q=industria+energia+when:7d&amp;hl=pt-BR&amp;gl=BR&amp;ceid=BR:pt-419</small>
   <label for="categoria_id">Categoria</label>
   <select id="categoria_id" name="categoria_id"><option value="">Sem categoria</option>{% for c in menu %}<option value="{{ c.id }}" {% if c.id == f.categoria_id %}selected{% endif %}>{{ c.nome }}</option>{% endfor %}</select>
+  <label for="estado_id">Página</label>
+  <select id="estado_id" name="estado_id"><option value="">Brasil (capa e editorias)</option>{% for e in menu_estados %}<option value="{{ e.id }}" {% if e.id == f.estado_id %}selected{% endif %}>{{ e.nome }}</option>{% endfor %}</select>
   <label class="marca"><input type="checkbox" name="ativa" {% if f.ativa %}checked{% endif %}> Fonte ativa</label>
   <button class="botao">Salvar fonte</button>
 </form>

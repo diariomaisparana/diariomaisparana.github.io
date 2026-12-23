@@ -1,5 +1,5 @@
 {% extends "base.html" %}
 {% block titulo %}{{ titulo }} | {{ cfg.nome }}{% endblock %}
 {% block conteudo %}
-<div class="materia"><header><h1>{{ titulo }}</h1></header><div class="corpo">{{ corpo|markdown|safe }}</div></div>
+<div class="materia"><header><h1>{{ titulo }}</h1></header><div class="corpo">{{ corpo|markdown|safe }}</div>{% if privacidade and adsense %}<p><button class="botao" type="button" data-rever-consentimento>{{ t('Rever minha escolha sobre cookies') }}</button></p>{% endif %}</div>
 {% endblock %}

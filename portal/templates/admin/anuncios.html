@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% block titulo %}Anúncios{% endblock %}
+{% block conteudo %}
+<div class="titulo"><h1>Anúncios</h1><a class="botao" href="{{ url_for('admin.editar_anuncio') }}">Novo anúncio</a></div>
+<p class="ajuda">Cada página mostra no máximo dois anúncios. Com mais anunciantes, eles se revezam de hora em hora. As mudanças entram no ar depois de <code>python publicar.py enviar</code>. O início e o fim da campanha são automáticos.</p>
+{% if anuncios %}
+<div class="rolagem"><table>
+  <thead><tr><th>Anunciante</th><th>Onde aparece</th><th>Período</th><th>Situação</th><th><span class="oculto">Ações</span></th></tr></thead>
+  <tbody>
+  {% for a in anuncios %}
+  <tr>
+    <td><a class="forte" href="{{ url_for('admin.editar_anuncio', anuncio_id=a.id) }}">{{ a.anunciante }}</a><small class="url">{{ a.link }}</small></td>
+    <td>{{ lugares[a.onde] or a.onde }}</td>
+    <td class="num">{{ a.inicio or 'Já' }} a {{ a.fim or 'sem fim' }}</td>
+    <td>{% if not a.ativo %}<span class="estado">Pausado</span>{% elif a.fim and a.fim < hoje %}<span class="estado">Encerrado</span>{% elif a.inicio and a.inicio > hoje %}<span class="estado">Agendado</span>{% else %}<span class="estado estado-ok">No ar</span>{% endif %}</td>
+    <td class="acoes"><form method="post" action="{{ url_for('admin.excluir_anuncio', anuncio_id=a.id) }}" data-confirmar="Excluir o anúncio de “{{ a.anunciante }}”?"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="perigo">Excluir</button></form></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table></div>
+{% else %}<p class="vazio">Nenhum anúncio cadastrado.</p>{% endif %}
+<h2>Google AdSense</h2>
+<p class="ajuda">{% if adsense %}Ligado com o código {{ adsense }}.{% else %}Desligado.{% endif %} O código e os blocos ficam em <a href="{{ url_for('admin.configuracoes') }}#publicidade">Configurações</a>.</p>
+{% endblock %}

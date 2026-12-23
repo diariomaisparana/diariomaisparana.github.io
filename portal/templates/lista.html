@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 {% import "_partes.html" as p with context %}
-{% block titulo %}{{ titulo }} | {{ cfg.nome }}{% endblock %}
+{% from "_anuncio.html" import anuncio with context %}
+{% block titulo %}{{ titulo }} | {{ marca.nome }}{% endblock %}
 {% block conteudo %}
 <div class="largura pagina-lista">
   <h1>{{ titulo }}</h1>
   {% if chamadas %}
-  <div class="fila">{% for n in chamadas %}{{ p.chamada(n, nivel=2) }}{% endfor %}</div>
+  <div class="fila">{% for n in chamadas %}{{ p.chamada(n, nivel=2) }}{% if loop.index == 8 %}{{ anuncio(1) }}{% endif %}{% endfor %}</div>
   {% else %}<p class="vazio">{{ t('Nenhuma chamada por aqui no momento. Volte em alguns minutos ou veja as outras editorias.') }}</p>{% endif %}
   {% if pagina > 1 or tem_mais %}
   <nav class="paginas" aria-label="{{ t('Páginas') }}">

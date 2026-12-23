@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block titulo %}{{ t('Pautas e anúncios') }} | {{ cfg.nome }}{% endblock %}
+{% block meta %}
+<meta name="description" content="{{ t('Sugira uma reportagem ou divulgue sua empresa no portal.') }}">
+<meta property="og:title" content="{{ t('Pautas e anúncios') }} | {{ cfg.nome }}">
+<meta property="og:description" content="{{ t('Sugira uma reportagem ou divulgue sua empresa no portal.') }}">
+{% endblock %}
+
+{% macro campo(f, nome, rotulo, entrada='text', auto='off', obrigatorio=true, minimo=2, maximo=120) %}
+{% set aqui = dados and f == tipo %}
+<div class="campo">
+  <label for="{{ f }}-{{ nome }}">{{ rotulo }}{% if not obrigatorio %} <span>({{ t('opcional') }})</span>{% endif %}</label>
+  <input id="{{ f }}-{{ nome }}" name="{{ nome }}" type="{{ entrada }}" autocomplete="{{ auto }}" value="{{ dados[nome]|default('') if aqui }}" maxlength="{{ maximo }}" {% if obrigatorio %}minlength="{{ minimo }}" required{% endif %} {% if aqui and erros[nome] %}aria-invalid="true" aria-describedby="e-{{ f }}-{{ nome }}"{% endif %}>
+  {% if aqui and erros[nome] %}<p class="erro" id="e-{{ f }}-{{ nome }}">{{ erros[nome] }}</p>{% endif %}
+</div>
+{% endmacro %}
+{% macro lista(f, nome, rotulo, opcoes) %}
+<div class="campo">
+  <label for="{{ f }}-{{ nome }}">{{ rotulo }}</label>
+  <select id="{{ f }}-{{ nome }}" name="{{ nome }}">{% for o in opcoes %}<option value="{{ o }}" {% if f == tipo and dados[nome] == o %}selected{% endif %}>{{ t(o) }}</option>{% endfor %}</select>
+</div>
+{% endmacro %}
+{% macro mensagem(f, rotulo) %}
+{% set aqui = dados and f == tipo %}
+<div class="campo">
+  <label for="{{ f }}-mensagem">{{ rotulo }}</label>
+  <textarea id="{{ f }}-mensagem" name="mensagem" rows="6" minlength="20" maxlength="5000" required {% if aqui and erros.mensagem %}aria-invalid="true" aria-describedby="e-{{ f }}-mensagem"{% endif %}>{{ dados.mensagem|default('') if aqui }}</textarea>
+  {% if aqui and erros.mensagem %}<p class="erro" id="e-{{ f }}-mensagem">{{ erros.mensagem }}</p>{% endif %}
+</div>
+{% endmacro %}
+{# Na versão publicada não há servidor: a mensagem segue pelo Web3Forms ou pelo aplicativo de e-mail do leitor #}
+{% macro abre(f, assunto) %}
+{% for m in get_flashed_messages(category_filter=[f]) %}<p class="aviso" role="status">{{ m }}</p>{% endfor %}
+<form class="formulario" method="post" {% if estatico %}{% if cfg.formulario_chave %}action="https://api.web3forms.com/submit" data-envio="servico"{% else %}action="mailto:{{ cfg.email_contato }}" data-envio="email"{% endif %} data-ok="{{ t('Mensagem enviada. A redação vai ler e responder pelo e-mail informado, se for o caso.') }}" data-email="{{ t('Seu aplicativo de e-mail abriu com a mensagem pronta. Falta só enviar.') }}" data-falha="{{ t('A mensagem não saiu. Confira sua conexão e tente de novo. O que você escreveu continua aqui.') }}" data-enviando="{{ t('Enviando…') }}"{% else %}action="{{ url_for('publico.participe') }}#{{ f }}" novalidate{% endif %}>
+  {% if estatico %}{% if cfg.formulario_chave %}<input type="hidden" name="access_key" value="{{ cfg.formulario_chave }}">{% endif %}
+  <input type="hidden" name="subject" value="{{ assunto }} | {{ cfg.nome }}">
+  {% else %}<input type="hidden" name="csrf" value="{{ csrf() }}">{% endif %}
+  <input type="hidden" name="tipo" value="{{ f }}">
+  <div class="oculto" aria-hidden="true"><label>{{ t('Não preencha') }} <input type="checkbox" name="botcheck" tabindex="-1"></label></div>
+{% endmacro %}
+{% macro fecha(rotulo) %}
+  <p class="nota">{{ t('Usamos seus dados apenas para responder a esta mensagem.') }} <a href="{{ url_for('publico.privacidade') }}">{{ t('Política de privacidade') }}</a></p>
+  <button class="botao" type="submit">{{ rotulo }}</button>
+  <p class="retorno" role="status"></p>
+</form>
+{% endmacro %}
+
+{% block conteudo %}
+{% set recebe = canal_aberto or not estatico %}
+<div class="largura participe">
+  <h1>{{ t('Pautas e anúncios') }}</h1>
+  <p class="linha-fina">{{ t('Conte uma história que merece virar notícia ou divulgue sua empresa para quem acompanha o Brasil e os estados.') }}</p>
+
+  <section id="pauta" aria-labelledby="t-pauta">
+    <div>
+      <h2 id="t-pauta">{{ t('Sugira uma pauta') }}</h2>
+      <p>{{ t('Toda sugestão é lida pela redação. Sugerir uma pauta é gratuito e não garante a publicação.') }}</p>
+      <h3>{{ t('Ajuda muito informar') }}</h3>
+      <ul>
+        <li>{{ t('o que aconteceu, onde e quando') }}</li>
+        <li>{{ t('quem pode confirmar ou dar entrevista') }}</li>
+        <li>{{ t('links para documentos, fotos ou vídeos') }}</li>
+      </ul>
+    </div>
+    <div>
+    {% if recebe %}
+    {{ abre('pauta', t('Pauta')) }}
+      <div class="par">{{ campo('pauta', 'nome', t('Nome'), auto='name') }}{{ campo('pauta', 'email', t('E-mail'), 'email', 'email', maximo=200) }}</div>
+      <div class="par">{{ lista('pauta', 'assunto', t('Assunto'), assuntos) }}{{ lista('pauta', 'onde', t('Região'), ['Brasil'] + menu_estados|map(attribute='nome')|list) }}</div>
+      {{ mensagem('pauta', t('Mensagem')) }}
+    {{ fecha(t('Enviar sugestão')) }}
+    {% else %}<p class="aviso">{{ t('O canal de envio abre em breve.') }}</p>{% endif %}
+    </div>
+  </section>
+
+  <section id="anuncio" aria-labelledby="t-anuncio">
+    <div>
+      <h2 id="t-anuncio">{{ t('Anuncie no portal') }}</h2>
+      <p>{{ t('São no máximo dois anúncios por página, sem janelas, sem som e sempre identificados. Menos disputa por atenção para quem anuncia e leitura tranquila para quem lê.') }}</p>
+      <h3>{{ t('Banner') }}</h3>
+      <p>{{ t('Imagem com link para o seu site, no portal inteiro ou só na página do estado que interessa ao seu negócio.') }}</p>
+      <h3>{{ t('Conteúdo patrocinado') }}</h3>
+      <p>{{ t('Matéria sobre a sua empresa, publicada com o aviso “Conteúdo patrocinado” e o seu nome.') }}</p>
+    </div>
+    <div>
+    {% if recebe %}
+    {{ abre('anuncio', t('Anúncio')) }}
+      <div class="par">{{ campo('anuncio', 'nome', t('Nome'), auto='name') }}{{ campo('anuncio', 'empresa', t('Empresa'), auto='organization') }}</div>
+      <div class="par">{{ campo('anuncio', 'email', t('E-mail'), 'email', 'email', maximo=200) }}{{ campo('anuncio', 'telefone', t('Telefone'), 'tel', 'tel', obrigatorio=false, maximo=40) }}</div>
+      <div class="par">{{ lista('anuncio', 'assunto', t('Formato'), formatos) }}{{ lista('anuncio', 'onde', t('Onde anunciar'), ['Portal inteiro', 'Capa nacional'] + menu_estados|map(attribute='nome')|list) }}</div>
+      {{ mensagem('anuncio', t('O que você quer divulgar')) }}
+    {{ fecha(t('Pedir proposta')) }}
+    {% else %}<p class="aviso">{{ t('O canal de envio abre em breve.') }}</p>{% endif %}
+    </div>
+  </section>
+</div>
+{% endblock %}

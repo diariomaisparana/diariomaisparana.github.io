@@ -27,11 +27,13 @@ TEMPO_MAXIMO = 5          # segundos por feed, do início ao fim
 BYTES_FEED = 6_000_000
 BYTES_PAGINA = 400_000    # o suficiente para achar o og:image no <head>
 ITENS_POR_FONTE = 30
-PAGINAS_POR_RODADA = 24   # buscas de og:image por atualização
+PAGINAS_POR_RODADA = 60   # buscas de og:image por atualização
 DIAS_GUARDADOS = 15
 TRAVA_SEGUNDOS = 90
 # Anúncio em formato de notícia, que alguns veículos incluem no feed
 PUBLICIDADE = re.compile(r"/(publi|publieditorial|publieditoriais|especial-publicitario|patrocinado|conteudo-de-marca)/")
+# G1 e ge misturam notícias de cidades no feed nacional. O endereço delas traz a sigla do estado: g1.globo.com/ma/...
+REGIONAL = re.compile(r"//(g1|ge)\.globo\.com/[a-z]{2}/")
 CABECALHOS = {
     "User-Agent": "Mozilla/5.0 (compatible; PortalRSS/1.0)",
     "Accept-Language": "pt-BR,pt;q=0.9",
@@ -98,7 +100,9 @@ def _url_imagem_bruta(valor):
 
 
 def _pixel(img):
-    """Reconhece imagens de rastreamento, declaradas com largura 0 ou 1."""
+    """Reconhece imagens de rastreamento, declaradas com largura 0 ou 1, e as que a Agência Brasil põe nos textos que cede."""
+    if re.search(r"/ebc\.(png|gif)", str(img.get("src", ""))):
+        return True
     estilo = str(img.get("style", "")).replace(" ", "")
     return str(img.get("width", "")) in ("0", "1") or "width:1px" in estilo or "width:0" in estilo
 
@@ -160,6 +164,8 @@ def _interpretar(conteudo, fonte):
         titulo = limpar_html(item.get("title"))
         link = (item.get("link") or "").strip()
         if not titulo or not link.startswith(("http://", "https://")) or PUBLICIDADE.search(link):
+            continue
+        if not fonte.get("estado_id") and REGIONAL.search(link):
             continue
         veiculo = fonte["nome"]
         resumo = limpar_html(item.get("summary"))

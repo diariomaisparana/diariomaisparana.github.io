@@ -18,15 +18,25 @@
   <label for="fundo">Endereço da imagem do topo</label><input id="fundo" name="fundo" value="{{ v.fundo }}"><small>Deixe vazio para usar só a cor do topo.</small>{{ erro('fundo') }}
   <h2>Conteúdo</h2>
   <div><label for="cache_ttl_minutos">Renovar feeds a cada (minutos)</label><input id="cache_ttl_minutos" name="cache_ttl_minutos" type="number" min="5" max="1440" value="{{ v.cache_ttl_minutos }}">{{ erro('cache_ttl_minutos') }}</div>
-  <label for="termos_prioritarios">Assuntos com preferência na capa</label><textarea id="termos_prioritarios" name="termos_prioritarios" rows="4">{{ v.termos_prioritarios }}</textarea><small>Separe por vírgulas. Chamadas com estes termos aparecem primeiro.</small>
+  <label for="termos_prioritarios">Assuntos com preferência na capa</label><textarea id="termos_prioritarios" name="termos_prioritarios" rows="4">{{ v.termos_prioritarios }}</textarea><small>Separe por vírgulas. Chamadas com estes termos aparecem primeiro. Vale também nas páginas dos estados.</small>
   <label for="termos_locais">Lugares com preferência na capa</label><textarea id="termos_locais" name="termos_locais" rows="3">{{ v.termos_locais }}</textarea><small>Separe por vírgulas. Entre os assuntos preferidos, as chamadas que citam estes lugares vêm antes.</small>
   <label for="termos_bloqueados">Assuntos bloqueados</label><textarea id="termos_bloqueados" name="termos_bloqueados" rows="3">{{ v.termos_bloqueados }}</textarea><small>Separe por vírgulas. Chamadas com estes termos não aparecem no portal.</small>
+  <h2 id="contato">Recebimento de pautas e pedidos de anúncio</h2>
+  <p class="ajuda">Preencha um dos dois. Enquanto os dois estiverem vazios, os formulários ficam fechados no portal publicado.</p>
+  <label for="formulario_chave">Chave do Web3Forms</label><input id="formulario_chave" name="formulario_chave" value="{{ v.formulario_chave }}" maxlength="36" placeholder="00000000-0000-0000-0000-000000000000"><small>Recomendado: as mensagens chegam no seu e-mail e o endereço não aparece no site. Peça a chave gratuita em web3forms.com.</small>{{ erro('formulario_chave') }}
+  <label for="email_contato">E-mail público de contato</label><input id="email_contato" name="email_contato" type="email" value="{{ v.email_contato }}"><small>Sem a chave, o formulário abre o aplicativo de e-mail do leitor com a mensagem pronta para este endereço, que fica visível.</small>{{ erro('email_contato') }}
+  <h2 id="publicidade">Google AdSense</h2>
+  <p class="ajuda">Os anúncios do Google aparecem só dentro das matérias próprias, em até dois espaços. Banners vendidos por você ficam em <a href="{{ url_for('admin.anuncios') }}">Anúncios</a> e têm preferência.</p>
+  <label for="adsense_cliente">Código de editor</label><input id="adsense_cliente" name="adsense_cliente" value="{{ v.adsense_cliente }}" maxlength="23" placeholder="ca-pub-0000000000000000"><small>Com ele, o portal já publica a identificação e o arquivo ads.txt que o Google pede na análise.</small>{{ erro('adsense_cliente') }}
+  <div class="dupla"><div><label for="adsense_bloco_1">Bloco no meio da matéria</label><input id="adsense_bloco_1" name="adsense_bloco_1" value="{{ v.adsense_bloco_1 }}" inputmode="numeric" maxlength="12">{{ erro('adsense_bloco_1') }}</div>
+  <div><label for="adsense_bloco_2">Bloco no fim da matéria</label><input id="adsense_bloco_2" name="adsense_bloco_2" value="{{ v.adsense_bloco_2 }}" inputmode="numeric" maxlength="12">{{ erro('adsense_bloco_2') }}</div></div>
+  <small>São os números dos blocos do tipo display, criados no AdSense depois da aprovação.</small>
   <h2>Textos institucionais</h2>
   <p class="ajuda">Escreva {portal} onde o nome do portal deve aparecer. As páginas aceitam Markdown.</p>
   <label for="rodape">Rodapé</label><textarea id="rodape" name="rodape" rows="4">{{ v.rodape }}</textarea>
   <label for="pagina_sobre">Sobre o portal</label><textarea id="pagina_sobre" name="pagina_sobre" rows="10">{{ v.pagina_sobre }}</textarea>
   <label for="pagina_expediente">Expediente e política editorial</label><textarea id="pagina_expediente" name="pagina_expediente" rows="10">{{ v.pagina_expediente }}</textarea>
-  <label for="email_contato">E-mail público de contato</label><input id="email_contato" name="email_contato" type="email" value="{{ v.email_contato }}"><small>Opcional. Aparece na página de contato.</small>
+  <label for="pagina_privacidade">Política de privacidade</label><textarea id="pagina_privacidade" name="pagina_privacidade" rows="10">{{ v.pagina_privacidade }}</textarea>
   <button class="botao">Salvar configurações</button>
 </form>
 {% endblock %}

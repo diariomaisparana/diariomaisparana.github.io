@@ -1,6 +1,7 @@
 titulo: Startup de Curitiba quer crescer com a procura da indústria por IA e automação: “Paraná é prioridade”, afirma empresário
 linha_fina: Hyperlink aposta em sensores e inteligência artificial para manutenção de máquinas, em um país onde o uso da tecnologia nas fábricas mais que dobrou em dois anos
 categoria: economia
+estado: parana
 imagem: /static/img/capas/profissional-fabrica.jpg
 legenda: Danilo Eugênio Gracindo, fundador da Hyperlink Tecnologia. Foto: divulgação
 destaque: 0

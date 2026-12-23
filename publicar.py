@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from portal import conteudo, create_app, db, rss
+from portal import conteudo, create_app, db, publicidade, rss, whitelabel
 
 RAIZ = Path(__file__).resolve().parent
 PACOTE = RAIZ / "publicacao"
@@ -32,7 +32,9 @@ def exportar():
             "configuracoes": {r["chave"]: r["valor"] for r in db.todos("SELECT * FROM configuracoes ORDER BY chave")
                               if not r["chave"].startswith("_")},
             "categorias": [dict(r) for r in db.todos("SELECT * FROM categorias ORDER BY id")],
-            "fontes": [dict(r) for r in db.todos("SELECT id, nome, url, categoria_id, ativa FROM fontes ORDER BY id")],
+            "estados": [dict(r) for r in db.todos("SELECT * FROM estados ORDER BY id")],
+            "fontes": [dict(r) for r in db.todos("SELECT id, nome, url, categoria_id, estado_id, ativa FROM fontes ORDER BY id")],
+            "anuncios": [dict(r) for r in db.todos("SELECT * FROM anuncios WHERE ativo = 1 ORDER BY id")],
             "artigos": [dict(r) for r in db.todos("SELECT * FROM artigos WHERE publicado = 1 ORDER BY id")],
         }
     texto = json.dumps(dados, ensure_ascii=False, indent=1)
@@ -49,15 +51,17 @@ def exportar():
 def importar(dados):
     """Deixa o banco igual ao pacote, sem perder as chamadas já coletadas das fontes que continuam."""
     db.executar("DELETE FROM artigos")
+    db.executar("DELETE FROM anuncios")
     for chave, valor in dados["configuracoes"].items():
         db.executar("INSERT OR REPLACE INTO configuracoes (chave, valor) VALUES (?, ?)", chave, valor)
     mantidas = {(f["id"], f["url"]) for f in dados["fontes"]}
     for f in db.todos("SELECT id, url FROM fontes"):
         if (f["id"], f["url"]) not in mantidas:
             db.executar("DELETE FROM fontes WHERE id = ?", f["id"])
-    db.executar("UPDATE fontes SET categoria_id = NULL")
+    db.executar("UPDATE fontes SET categoria_id = NULL, estado_id = NULL")
     db.executar("DELETE FROM categorias")
-    for tabela in ("categorias", "fontes", "artigos"):
+    db.executar("DELETE FROM estados")
+    for tabela in ("categorias", "estados", "fontes", "artigos", "anuncios"):
         for linha in dados[tabela]:
             colunas = list(linha)
             db.executar(f"INSERT INTO {tabela} ({', '.join(colunas)}) VALUES ({', '.join('?' * len(colunas))}) "
@@ -80,7 +84,7 @@ def gerar(endereco, banco=None, atualizar=True):
 
     def ajustar(texto):
         """Links internos ganham a subpasta do endereço final, se houver."""
-        texto = re.sub(r'\b(href|src|content|action|data-indice)="/(?!/)', rf'\1="{destino.path}/', texto)
+        texto = re.sub(r'\b(href|src|srcset|content|action|data-indice)="/(?!/)', rf'\1="{destino.path}/', texto)
         return texto.replace(f"https://{HOST}", endereco).replace(f"https%3A//{HOST}", "https%3A//" + endereco.split("://")[1])
 
     def gravar(caminho, texto):
@@ -92,7 +96,9 @@ def gerar(endereco, banco=None, atualizar=True):
         if not db.um("SELECT 1 FROM noticias LIMIT 1"):
             raise SystemExit("Nenhuma fonte respondeu. O site no ar fica como está.")
         slugs = [a["slug"] for a in conteudo.artigos()]
-        editorias = ["/giro"] + [f"/categoria/{c['slug']}" for c in db.todos("SELECT slug FROM categorias")]
+        estados = [e["slug"] for e in whitelabel.estados()]
+        editorias = ["/giro", *(f"/noticias/{e}" for e in estados), *(f"/categoria/{c['slug']}" for c in whitelabel.categorias())]
+        ads_txt = publicidade.ads_txt()
 
     shutil.rmtree(SITE, ignore_errors=True)
     cliente = app.test_client()
@@ -105,7 +111,8 @@ def gerar(endereco, banco=None, atualizar=True):
 
     gravar("index.html", pagina("/"))
     gravar("404.html", pagina("/endereco-que-nao-existe", 404))
-    fixas = ["/busca", "/sobre", "/expediente", "/contato"] + [f"/artigo/{s}" for s in slugs]
+    fixas = ["/busca", "/sobre", "/expediente", "/privacidade", "/participe"]
+    fixas += [f"/{e}" for e in estados] + [f"/artigo/{s}" for s in slugs]
     for url in fixas:
         gravar(f"{url[1:]}.html", pagina(url))
     for url in editorias:
@@ -115,18 +122,28 @@ def gerar(endereco, banco=None, atualizar=True):
             if f'href="{url}-{n + 1}"' not in html:
                 break
 
+    for antigo, novo in whitelabel.MUDARAM.items():
+        if not (SITE / f"{antigo[1:]}.html").exists():
+            gravar(f"{antigo[1:]}.html", f'<!doctype html><meta charset="utf-8"><title>Página mudou de endereço</title>'
+                                         f'<link rel="canonical" href="{endereco}{novo}">'
+                                         f'<meta http-equiv="refresh" content="0; url={endereco}{novo}">'
+                                         f'<a href="{endereco}{novo}">Ir para a nova página</a>')
+
     with app.test_request_context("/busca", base_url=f"https://{HOST}"):
         macro = app.jinja_env.from_string(
             '{% import "_partes.html" as p with context %}{{ p.chamada(n, nivel=2) }}')
         contexto = {}
         app.update_template_context(contexto)
-        itens = [*conteudo.artigos(), *conteudo.noticias(1000)]
+        itens = [*conteudo.artigos(), *conteudo.noticias(1000, todas=True)]
         indice = [{"b": n["busca"], "h": ajustar(" ".join(macro.render(n=n, **contexto).split()))} for n in itens]
     (SITE / "busca.json").write_text(json.dumps(indice, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     enderecos = "".join(f"<url><loc>{endereco}{u}</loc></url>" for u in ["/", *editorias, *fixas[1:]])
     gravar("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>'
                           f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{enderecos}</urlset>')
+    gravar("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {endereco}/sitemap.xml\n")
+    if ads_txt:
+        gravar("ads.txt", ads_txt)
     shutil.copytree(RAIZ / "portal" / "static", SITE / "static",
                     ignore=shutil.ignore_patterns("admin.*", ".DS_Store"))
     if (PACOTE / "midia").exists():

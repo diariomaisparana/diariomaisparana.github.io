@@ -1,36 +1,58 @@
 """Consultas de notícias externas e artigos internos."""
+import re
+
+from flask import g
+
 from . import db, whitelabel
-from .texto import normalizar
+from .texto import ha_iso, normalizar
 
 _NOTICIAS = """
-SELECT n.*, c.nome AS categoria, c.slug AS categoria_slug
+SELECT n.*, c.nome AS categoria, c.slug AS categoria_slug, e.nome AS estado
 FROM noticias n JOIN fontes f ON f.id = n.fonte_id AND f.ativa = 1
 LEFT JOIN categorias c ON c.id = f.categoria_id
+LEFT JOIN estados e ON e.id = f.estado_id
 """
 _ARTIGOS = """
-SELECT a.*, c.nome AS categoria, c.slug AS categoria_slug
+SELECT a.*, c.nome AS categoria, c.slug AS categoria_slug, e.nome AS estado, e.slug AS estado_slug, e.marca AS estado_marca
 FROM artigos a LEFT JOIN categorias c ON c.id = a.categoria_id
+LEFT JOIN estados e ON e.id = a.estado_id
 """
 
 
 def _permitidas():
-    """Condição SQL que esconde os termos bloqueados no painel. Compara palavras inteiras."""
-    termos = whitelabel.termos("termos_bloqueados")
-    condicao = " AND ".join(["' ' || n.busca || ' ' NOT LIKE ?"] * len(termos)) or "1 = 1"
-    return condicao, [f"% {t} %" for t in termos]
+    """Condição SQL que esconde os termos bloqueados no painel. Compara palavras inteiras.
+    A leitura das chamadas acontece uma vez por página, e não uma vez por bloco."""
+    if "bloqueadas" not in g:
+        termos = whitelabel.termos("termos_bloqueados")
+        padrao = re.compile(rf"\b(?:{'|'.join(termos)})\b") if termos else None
+        g.bloqueadas = [n["id"] for n in db.todos("SELECT id, busca FROM noticias") if padrao and padrao.search(n["busca"])]
+    return f"n.id NOT IN ({', '.join(map(str, g.bloqueadas))})"
 
 
-def noticias(limite, pular=0, categoria_id=None):
-    filtro, params = _permitidas()
+def noticias(limite, pular=0, categoria_id=None, estado_id=None, todas=False, desde=""):
+    """Sem estado, vêm só as fontes nacionais. Com todas=True, vem a rede inteira."""
+    filtro, params = _permitidas(), []
+    if not todas:
+        filtro, params = f"{filtro} AND f.estado_id IS ?", [*params, estado_id]
+    if desde:
+        filtro, params = f"{filtro} AND n.publicada_em >= ?", [*params, desde]
     if categoria_id:
         filtro, params = f"{filtro} AND f.categoria_id = ?", [*params, categoria_id]
     return db.todos(f"{_NOTICIAS} WHERE {filtro} ORDER BY n.publicada_em DESC, n.id LIMIT ? OFFSET ?", *params, limite, pular)
 
 
-def artigos(limite=-1, categoria_id=None, exceto=0, pular=0):
+def do_dia(limite, **filtros):
+    """Chamadas das últimas 36 horas. Se houver poucas, como em feriados, vale o que existir."""
+    recentes = noticias(limite, desde=ha_iso(hours=36), **filtros)
+    return recentes if len(recentes) >= 30 else noticias(limite, **filtros)
+
+
+def artigos(limite=-1, categoria_id=None, exceto=0, pular=0, estado_id=None):
     filtro, params = "", []
     if categoria_id:
         filtro, params = "AND a.categoria_id = ?", [categoria_id]
+    if estado_id:
+        filtro, params = f"{filtro} AND a.estado_id = ?", [*params, estado_id]
     return db.todos(f"{_ARTIGOS} WHERE a.publicado = 1 AND a.id != ? {filtro} "
                     "ORDER BY a.publicado_em DESC, a.id LIMIT ? OFFSET ?", exceto, *params, limite, pular)
 
@@ -47,9 +69,10 @@ def artigo_por_slug(slug):
     return db.um(f"{_ARTIGOS} WHERE a.slug = ?", slug)
 
 
-def artigo_destaque():
-    """Matéria marcada como manchete no painel. Sem marcação, a capa abre com uma chamada do fluxo."""
-    return db.um(f"{_ARTIGOS} WHERE a.publicado = 1 AND a.destaque = 1 LIMIT 1")
+def artigo_destaque(estado_id=None):
+    """Matéria marcada como manchete no painel. Sem marcação, a página abre com uma chamada do fluxo."""
+    filtro, params = ("AND a.estado_id = ?", [estado_id]) if estado_id else ("", [])
+    return db.um(f"{_ARTIGOS} WHERE a.publicado = 1 AND a.destaque = 1 {filtro} LIMIT 1", *params)
 
 
 def leia_tambem(artigo, quantidade=3):
@@ -66,20 +89,33 @@ def buscar(consulta, limite=60):
     params = [f"%{t}%" for t in termos]
     filtro = lambda alias: " AND ".join([f"{alias}.busca LIKE ?"] * len(termos))
     internos = db.todos(f"{_ARTIGOS} WHERE a.publicado = 1 AND {filtro('a')} ORDER BY a.publicado_em DESC", *params)
-    permitidas, bloqueios = _permitidas()
-    externos = db.todos(f"{_NOTICIAS} WHERE {filtro('n')} AND {permitidas} ORDER BY n.publicada_em DESC LIMIT ?",
-                        *params, *bloqueios, limite)
+    externos = db.todos(f"{_NOTICIAS} WHERE {filtro('n')} AND {_permitidas()} ORDER BY n.publicada_em DESC LIMIT ?",
+                        *params, limite)
     return misturar(externos, internos)
 
 
-def priorizar(lista):
-    """Assuntos do portal primeiro e, entre eles, os que citam o estado. A ordem por data vale dentro de cada grupo."""
-    temas, locais = ([f" {t} " for t in whitelabel.termos(c)] for c in ("termos_prioritarios", "termos_locais"))
+def priorizar(lista, uf=None):
+    """Assuntos do portal primeiro. Na página de um estado, vale mais citar o estado. Também sobe o fato
+    que vários veículos noticiaram. A ordem por data vale dentro de cada grupo."""
+    temas = [f" {t} " for t in whitelabel.termos("termos_prioritarios")]
+    locais = [f" {t} " for t in (whitelabel.separar(uf["termos"]) if uf else whitelabel.termos("termos_locais"))]
+    peso_tema, peso_local = (1, 2) if uf else (2, 1)
+    titulos = [(n["veiculo"].split()[0], _palavras(n)) for n in lista]
+
+    def repercussao(n):
+        """Quantos outros veículos deram a mesma notícia, até dois. G1 e G1 Economia contam como um só."""
+        palavras, veiculo = _palavras(n), n["veiculo"].split()[0]
+        return min(2, len({v for v, outras in titulos if v != veiculo and _mesmo_fato(palavras, outras)}))
 
     def peso(n):
         texto = f" {n['busca']} "
-        return -2 * any(t in texto for t in temas) - any(t in texto for t in locais)
+        return (-peso_tema * any(t in texto for t in temas) - peso_local * any(t in texto for t in locais)
+                - 2 * repercussao(n))
     return sorted(lista, key=peso)
+
+
+def _palavras(n):
+    return {p for p in n["titulo_chave"].split() if len(p) > 3}
 
 
 def _mesmo_fato(palavras, outras):
@@ -99,7 +135,7 @@ def escolher(candidatas, quantidade, usadas, por_veiculo=2, so_com_imagem=False)
             continue
         if contagem.get(n["veiculo"], 0) >= por_veiculo:
             continue
-        palavras = {p for p in n["titulo_chave"].split() if len(p) > 3}
+        palavras = _palavras(n)
         if any(_mesmo_fato(palavras, outras) for outras in usadas.values()):
             continue
         contagem[n["veiculo"]] = contagem.get(n["veiculo"], 0) + 1

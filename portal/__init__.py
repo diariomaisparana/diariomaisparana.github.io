@@ -1,11 +1,11 @@
 import logging
 from datetime import datetime
 
-from flask import Flask, render_template, request
+from flask import Flask, g, render_template, request
 
 import config as configuracao
 
-from . import admin, db, idioma, publico, seguranca, seed, whitelabel
+from . import admin, db, idioma, publicidade, publico, seguranca, seed, whitelabel
 from .idioma import t
 from .texto import data_curta, data_extensa, markdown_seguro, tempo_relativo, FUSO
 
@@ -45,8 +45,14 @@ def create_app(sobrescrever=None):
         cfg = whitelabel.ler()
         return {
             "cfg": cfg,
-            "tema": whitelabel.tema(cfg),
+            "tema": whitelabel.tema(cfg, g.get("estado")),
+            "marca": whitelabel.marca(),
+            "estado": g.get("estado"),
             "menu": whitelabel.categorias(),
+            "menu_estados": whitelabel.estados(),
+            "canal_aberto": whitelabel.canal_aberto(),
+            "adsense": publicidade.adsense(),
+            "espaco": publicidade.espaco,
             "agora": datetime.now(FUSO),
             "idioma": idioma.atual(),
             "t": t,

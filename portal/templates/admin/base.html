@@ -20,6 +20,8 @@
       <a href="{{ url_for('admin.artigos') }}" {% if 'artigo' in item %}aria-current="page"{% endif %}>Matérias</a>
       <a href="{{ url_for('admin.fontes') }}" {% if 'fonte' in item %}aria-current="page"{% endif %}>Fontes RSS</a>
       <a href="{{ url_for('admin.categorias') }}" {% if 'categoria' in item %}aria-current="page"{% endif %}>Categorias</a>
+      <a href="{{ url_for('admin.estados') }}" {% if 'estado' in item %}aria-current="page"{% endif %}>Estados</a>
+      <a href="{{ url_for('admin.anuncios') }}" {% if 'anuncio' in item %}aria-current="page"{% endif %}>Anúncios</a>
       <a href="{{ url_for('admin.pautas') }}" {% if 'pauta' in item %}aria-current="page"{% endif %}>Mensagens</a>
       <a href="{{ url_for('admin.configuracoes') }}" {% if 'configuracoes' in item %}aria-current="page"{% endif %}>Configurações</a>
     </nav>

@@ -1,6 +1,7 @@
 titulo: Antes da inteligência artificial, fábricas precisam arrumar a casa dos dados
 linha_fina: Planilhas paralelas, cadastros repetidos e apontamentos feitos de memória comprometem qualquer projeto digital
-categoria: tecnologia-ia
+categoria: tecnologia
+estado: parana
 imagem: /static/img/capas/dados-fabrica.jpg
 legenda: Operador em máquina CNC para madeira. Foto recortada: Elma Verhouden, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CNC_machine.jpg), domínio público
 destaque: 0

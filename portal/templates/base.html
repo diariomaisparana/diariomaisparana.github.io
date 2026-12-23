@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block titulo %}{{ cfg.nome }}: {{ cfg.slogan }}{% endblock %}</title>
+  <title>{% block titulo %}{{ marca.nome }}: {{ marca.slogan }}{% endblock %}</title>
   {% block meta %}
-  <meta name="description" content="{{ cfg.slogan }}">
-  <meta property="og:title" content="{{ cfg.nome }}">
-  <meta property="og:description" content="{{ cfg.slogan }}">
+  <meta name="description" content="{{ marca.slogan }}">
+  <meta property="og:title" content="{{ marca.nome }}">
+  <meta property="og:description" content="{{ marca.slogan }}">
   {% endblock %}
   <meta property="og:site_name" content="{{ cfg.nome }}">
   <meta property="og:locale" content="{{ 'en_CA' if idioma == 'en' else 'pt_BR' }}">
+  {% if adsense %}<meta name="google-adsense-account" content="{{ adsense }}">{% endif %}
   <meta name="theme-color" content="{{ tema.topo }}">
   <link rel="icon" href="{{ url_for('static', filename='img/favicon.png') }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,11 +25,11 @@
 <a class="pular" href="#conteudo">{{ t('Ir para o conteúdo') }}</a>
 <header class="topo mapa">{% if cfg.fundo %}<img class="fundo" src="{{ cfg.fundo }}" alt="" aria-hidden="true">{% endif %}
   <div class="largura topo-linha">
-    <a class="marca" href="{{ url_for('publico.capa') }}" aria-label="{{ cfg.nome }}, {{ t('página inicial') }}">
-      {% if cfg.logo %}<img src="{{ cfg.logo }}" alt="{{ cfg.nome }}" fetchpriority="high">{% else %}<span>{{ cfg.nome }}</span>{% endif %}
+    <a class="marca" href="{{ url_for('publico.estado', slug=estado.slug) if estado else url_for('publico.capa') }}" aria-label="{{ marca.nome }}, {{ t('página inicial') }}">
+      {% if marca.logo %}<img src="{{ marca.logo }}" alt="{{ marca.nome }}" width="300" height="122" fetchpriority="high">{% else %}<span>{{ marca.nome }}</span>{% endif %}
     </a>
     <div class="topo-lado">
-    <p class="topo-slogan">{{ cfg.slogan }}<span>{{ agora|data_extensa }}</span></p>
+    <p class="topo-slogan">{{ marca.slogan }}<span>{{ agora|data_extensa }}</span></p>
     <form class="busca" action="{{ url_for('publico.busca') }}" role="search">
       <label class="oculto" for="q">{{ t('Buscar notícias') }}</label>
       <input id="q" name="q" type="search" placeholder="{{ t('Buscar notícias') }}" value="{{ consulta|default('') }}" maxlength="100" required>
@@ -37,13 +38,21 @@
     </div>
   </div>
 </header>
-<nav class="menu" aria-label="{{ t('Editorias') }}">
+<nav class="menu" aria-label="{{ t('Portais da rede') }}">
   <div class="largura">
     <ul>
-      <li><a href="{{ url_for('publico.capa') }}" {% if request.endpoint == 'publico.capa' %}aria-current="page"{% endif %}>{{ t('Capa') }}</a></li>
-      {% for c in menu %}
-      <li><a href="{{ url_for('publico.categoria', slug=c.slug) }}" {% if ativo == c.slug %}aria-current="page"{% endif %}>{{ c.nome }}</a></li>
+      <li><a href="{{ url_for('publico.capa') }}" {% if request.endpoint == 'publico.capa' %}aria-current="page"{% endif %}>Brasil</a></li>
+      {% for e in menu_estados %}
+      <li><a href="{{ url_for('publico.estado', slug=e.slug) }}" {% if estado and estado.slug == e.slug %}aria-current="{{ 'page' if request.endpoint == 'publico.estado' else 'true' }}"{% endif %}>{{ e.nome }}</a></li>
       {% endfor %}
+      <li class="menu-fim"><a href="{{ url_for('publico.participe') }}" {% if request.endpoint == 'publico.participe' %}aria-current="page"{% endif %}>{{ t('Pautas e anúncios') }}</a></li>
+    </ul>
+  </div>
+</nav>
+<nav class="editorias" aria-label="{{ t('Editorias') }}">
+  <div class="largura">
+    <ul>
+      {% for c in menu %}<li><a href="{{ url_for('publico.categoria', slug=c.slug) }}" {% if ativo == c.slug %}aria-current="page"{% endif %}>{{ c.nome }}</a></li>{% endfor %}
     </ul>
   </div>
 </nav>
@@ -53,12 +62,18 @@
 <footer class="rodape">
   <div class="largura rodape-grade">
     <div>
-      {% if cfg.logo %}<img class="rodape-logo" src="{{ cfg.logo }}" alt="{{ cfg.nome }}">{% else %}<strong>{{ cfg.nome }}</strong>{% endif %}
+      {% if marca.logo %}<img class="rodape-logo" src="{{ marca.logo }}" alt="{{ marca.nome }}" loading="lazy">{% else %}<strong>{{ marca.nome }}</strong>{% endif %}
       <p>{{ cfg.rodape|replace('{portal}', cfg.nome) }}</p>
     </div>
+    <nav aria-label="{{ t('Estados') }}">
+      <h2>{{ t('Estados') }}</h2>
+      <ul>
+        {% for e in menu_estados %}<li><a href="{{ url_for('publico.estado', slug=e.slug) }}">{{ e.nome }}</a></li>{% endfor %}
+      </ul>
+    </nav>
     <nav aria-label="{{ t('Editorias no rodapé') }}">
       <h2>{{ t('Editorias') }}</h2>
-      <ul>
+      <ul class="rodape-dupla">
         {% for c in menu %}<li><a href="{{ url_for('publico.categoria', slug=c.slug) }}">{{ c.nome }}</a></li>{% endfor %}
         <li><a href="{{ url_for('publico.giro') }}">{{ t('Giro de Notícias') }}</a></li>
       </ul>
@@ -66,14 +81,22 @@
     <nav aria-label="{{ t('Institucional') }}">
       <h2>{{ t('Institucional') }}</h2>
       <ul>
+        <li><a href="{{ url_for('publico.participe') }}#pauta">{{ t('Sugira uma pauta') }}</a></li>
+        <li><a href="{{ url_for('publico.participe') }}#anuncio">{{ t('Anuncie no portal') }}</a></li>
         <li><a href="{{ url_for('publico.sobre') }}">{{ t('Sobre o portal') }}</a></li>
         <li><a href="{{ url_for('publico.expediente') }}">{{ t('Expediente e política editorial') }}</a></li>
-        <li><a href="{{ url_for('publico.contato') }}">{{ t('Contato e envio de pauta') }}</a></li>
+        <li><a href="{{ url_for('publico.privacidade') }}">{{ t('Política de privacidade') }}</a></li>
       </ul>
     </nav>
   </div>
   <div class="largura rodape-fim">© {{ agora.year }} {{ cfg.nome }}. {{ t('As chamadas marcadas com seta pertencem aos veículos de origem.') }}</div>
 </footer>
+{% if adsense %}
+<div class="consentimento" role="region" aria-label="{{ t('Privacidade') }}" hidden>
+  <p>{{ t('Usamos cookies do Google para mostrar anúncios. Você aceita anúncios personalizados?') }} <a href="{{ url_for('publico.privacidade') }}">{{ t('Saiba mais') }}</a></p>
+  <div><button type="button" data-consentir="nao">{{ t('Só os não personalizados') }}</button><button type="button" data-consentir="sim">{{ t('Aceitar') }}</button></div>
+</div>
+{% endif %}
 <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
 </body>
 </html>

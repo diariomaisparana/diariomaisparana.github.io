@@ -1,6 +1,7 @@
 titulo: Conta de luz da fábrica esconde desperdícios que podem ser corrigidos sem obra
 linha_fina: Vazamentos de ar, motores superdimensionados e máquinas ligadas sem produzir estão entre os primeiros itens a verificar
 categoria: economia
+estado: parana
 imagem: /static/img/capas/energia-fabrica.jpg
 legenda: Eletricista trabalha em painel de controle nos Estados Unidos, em imagem ilustrativa. Foto recortada: MTA Capital Construction Mega Projects, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Removing_existing_control_wires_in_a_SCADA_%28Supervisory_Control_And_Data_Acquisition%29_cabinet_in_preparation_for_relocation._SCADA_allows_LIRR_to_remotely_control_rail_operations._05-15-2019_%2847870965771%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0)
 destaque: 0

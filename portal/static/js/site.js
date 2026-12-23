@@ -63,9 +63,69 @@ if (espera) {
   }, 2000);
 }
 
-// No celular, deixa a editoria atual visível no menu que rola de lado
-const atual = document.querySelector(".menu [aria-current]");
-if (atual) {
+// Versão estática: pautas e pedidos de anúncio saem daqui, pelo Web3Forms ou pelo e-mail do leitor
+document.querySelectorAll("form[data-envio]").forEach((form) => {
+  const retorno = form.querySelector(".retorno");
+  const botao = form.querySelector("[type=submit]");
+  const rotulo = botao.textContent;
+  form.addEventListener("submit", async (evento) => {
+    evento.preventDefault();
+    const dados = new FormData(form);
+    if (dados.get("botcheck")) return;
+    if (form.dataset.envio === "email") {
+      const linhas = [...form.querySelectorAll(".campo")].map((campo) => {
+        const entrada = campo.querySelector("input, select, textarea");
+        return entrada.value ? `${campo.querySelector("label").textContent}: ${entrada.value}` : "";
+      }).filter(Boolean);
+      location.href = `${form.getAttribute("action")}?subject=${encodeURIComponent(dados.get("subject"))}&body=${encodeURIComponent(linhas.join("\r\n"))}`;
+      retorno.textContent = form.dataset.email;
+      return;
+    }
+    botao.disabled = true;
+    botao.textContent = form.dataset.enviando;
+    try {
+      const resposta = await fetch(form.action, { method: "POST", body: dados, headers: { Accept: "application/json" } });
+      if (!resposta.ok || !(await resposta.json()).success) throw new Error();
+      form.reset();
+      retorno.textContent = form.dataset.ok;
+    } catch {
+      retorno.textContent = form.dataset.falha;
+    }
+    botao.disabled = false;
+    botao.textContent = rotulo;
+  });
+});
+
+// Google AdSense: só carrega em matéria com espaço reservado, na versão publicada e depois da resposta do leitor
+const blocos = document.querySelectorAll("ins.adsbygoogle");
+const aviso = document.querySelector(".consentimento");
+const guardado = () => { try { return localStorage.getItem("anuncios"); } catch { return null; } };
+function carregarAnuncios(escolha) {
+  if (!blocos.length || window.adsbygoogle || !("estatico" in document.body.dataset)) return;
+  window.adsbygoogle = [];
+  if (escolha !== "sim") window.adsbygoogle.requestNonPersonalizedAds = 1;
+  const script = document.createElement("script");
+  script.async = true;
+  script.crossOrigin = "anonymous";
+  script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${blocos[0].dataset.adClient}`;
+  document.head.append(script);
+  blocos.forEach(() => window.adsbygoogle.push({}));
+}
+if (aviso) {
+  if (guardado()) carregarAnuncios(guardado());
+  else if (blocos.length) aviso.hidden = false;
+  aviso.addEventListener("click", ({ target }) => {
+    const escolha = target.dataset.consentir;
+    if (!escolha) return;
+    try { localStorage.setItem("anuncios", escolha); } catch { /* sem armazenamento, pergunta de novo na próxima página */ }
+    aviso.hidden = true;
+    carregarAnuncios(escolha);
+  });
+  document.querySelector("[data-rever-consentimento]")?.addEventListener("click", () => { aviso.hidden = false; });
+}
+
+// No celular, deixa o item atual visível nos menus que rolam de lado
+for (const atual of document.querySelectorAll(":is(.menu, .editorias) [aria-current]")) {
   const lista = atual.closest("ul");
   lista.scrollLeft = atual.offsetLeft - lista.clientWidth / 2 + atual.offsetWidth / 2;
 }

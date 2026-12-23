@@ -1,6 +1,7 @@
 titulo: Negociação entre Canadá e Brasil pode abrir caminho para a tecnologia industrial
 linha_fina: Países anunciaram conversas para um acordo de livre comércio. Para quem vende sensores e automação, a presença local segue como a parte mais difícil
 categoria: economia
+estado: parana
 imagem: /static/img/capas/toronto-americas.jpg
 legenda: Toronto, a maior cidade do Canadá, em imagem ilustrativa. Foto: Maksim Sokolov, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Toronto_skyline_viewed_from_Trillium_Park.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 destaque: 0

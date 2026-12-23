@@ -1,0 +1,24 @@
+{# Um espaço de publicidade. Sem anúncio para mostrar, não ocupa lugar. Regras em publicidade.py. #}
+{% macro anuncio(numero, materia=false) %}
+{% set e = espaco(numero, materia) %}
+{% if e and e.tipo == 'banner' %}
+<aside class="anuncio" aria-label="{{ t('Publicidade') }}">
+  <p>{{ t('Publicidade') }}</p>
+  <a href="{{ e.a.link }}" target="_blank" rel="sponsored noopener">
+    <picture>
+      {% if e.a.imagem_celular %}<source media="(max-width: 700px)" srcset="{{ e.a.imagem_celular }}" width="{{ e.a.largura_celular }}" height="{{ e.a.altura_celular }}">{% endif %}
+      <img src="{{ e.a.imagem }}" width="{{ e.a.largura }}" height="{{ e.a.altura }}" alt="{{ e.a.descricao }}" loading="lazy" decoding="async">
+    </picture>
+  </a>
+</aside>
+{% elif e and e.tipo == 'adsense' %}
+<aside class="anuncio anuncio-google" aria-label="{{ t('Anúncios') }}">
+  <p>{{ t('Anúncios') }}</p>
+  <ins class="adsbygoogle" data-ad-client="{{ e.cliente }}" data-ad-slot="{{ e.bloco }}" data-ad-format="horizontal,rectangle" data-full-width-responsive="false"></ins>
+</aside>
+{% elif e %}
+<aside class="anuncio anuncio-convite" aria-label="{{ t('Publicidade') }}">
+  <a href="{{ url_for('publico.participe') }}#anuncio"><span>{{ t('Sua empresa pode aparecer aqui, sem atrapalhar a leitura.') }}</span> <b>{{ t('Anuncie no portal') }}</b></a>
+</aside>
+{% endif %}
+{% endmacro %}

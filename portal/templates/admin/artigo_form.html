@@ -29,6 +29,9 @@
       </fieldset>
       <label for="categoria_id">Categoria</label>
       <select id="categoria_id" name="categoria_id"><option value="">Sem categoria</option>{% for c in menu %}<option value="{{ c.id }}" {% if c.id == a.categoria_id %}selected{% endif %}>{{ c.nome }}</option>{% endfor %}</select>
+      <label for="estado_id">Portal que assina</label>
+      <select id="estado_id" name="estado_id"><option value="">{{ cfg.nome }}</option>{% for e in menu_estados %}<option value="{{ e.id }}" {% if e.id == a.estado_id %}selected{% endif %}>{{ e.marca }}</option>{% endfor %}</select><small>A matéria aparece na capa nacional e, se for de um estado, também na página dele.</small>
+      <label for="patrocinador">Patrocinador</label><input id="patrocinador" name="patrocinador" value="{{ a.patrocinador or '' }}" maxlength="80"><small>Preencha se uma empresa pagou pela matéria. O portal mostra o aviso “Conteúdo patrocinado”.</small>
       <label for="autor">Autor</label><input id="autor" name="autor" value="{{ a.autor or '' }}">
       <label for="arquivo">Imagem de capa</label>
       {% if a.imagem %}<img class="miniatura" src="{{ a.imagem }}" alt="Capa atual">{% endif %}

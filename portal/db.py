@@ -20,6 +20,33 @@ CREATE TABLE IF NOT EXISTS categorias (
     slug TEXT NOT NULL UNIQUE,
     ordem INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS estados (
+    id INTEGER PRIMARY KEY,
+    nome TEXT NOT NULL,
+    slug TEXT NOT NULL UNIQUE,
+    marca TEXT NOT NULL,
+    titulo TEXT NOT NULL,
+    logo TEXT NOT NULL DEFAULT '',
+    cor TEXT NOT NULL,
+    termos TEXT NOT NULL DEFAULT '',
+    ordem INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS anuncios (
+    id INTEGER PRIMARY KEY,
+    anunciante TEXT NOT NULL,
+    link TEXT NOT NULL,
+    descricao TEXT NOT NULL,
+    imagem TEXT NOT NULL,
+    largura INTEGER NOT NULL,
+    altura INTEGER NOT NULL,
+    imagem_celular TEXT,
+    largura_celular INTEGER,
+    altura_celular INTEGER,
+    onde TEXT NOT NULL DEFAULT '',
+    inicio TEXT NOT NULL DEFAULT '',
+    fim TEXT NOT NULL DEFAULT '',
+    ativo INTEGER NOT NULL DEFAULT 1
+);
 CREATE TABLE IF NOT EXISTS fontes (
     id INTEGER PRIMARY KEY,
     nome TEXT NOT NULL,
@@ -113,9 +140,16 @@ def executar(sql, *params):
 
 def criar_tabelas():
     con().executescript(ESQUEMA)
-    # Bancos criados antes do campo veículo
-    if "veiculo" not in {c["name"] for c in todos("PRAGMA table_info(artigos)")}:
-        executar("ALTER TABLE artigos ADD COLUMN veiculo TEXT NOT NULL DEFAULT ''")
+    # Campos acrescentados depois da primeira versão
+    for tabela, coluna, tipo in (
+        ("artigos", "veiculo", "TEXT NOT NULL DEFAULT ''"),
+        ("artigos", "patrocinador", "TEXT NOT NULL DEFAULT ''"),
+        ("artigos", "estado_id", "INTEGER REFERENCES estados(id) ON DELETE SET NULL"),
+        ("fontes", "estado_id", "INTEGER REFERENCES estados(id) ON DELETE SET NULL"),
+        ("pautas", "tipo", "TEXT NOT NULL DEFAULT 'pauta'"),
+    ):
+        if coluna not in {c["name"] for c in todos(f"PRAGMA table_info({tabela})")}:
+            executar(f"ALTER TABLE {tabela} ADD COLUMN {coluna} {tipo}")
     con().commit()
 
 

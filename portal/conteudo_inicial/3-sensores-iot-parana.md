@@ -1,6 +1,7 @@
 titulo: Do campo à linha de montagem, sensores conectados avançam na indústria do Paraná
 linha_fina: Perfil diversificado da economia estadual abre espaço para aplicações de internet das coisas em alimentos, madeira, papel e metalmecânica
-categoria: parana
+categoria: tecnologia
+estado: parana
 imagem: /static/img/capas/sensores-parana.jpg
 legenda: Linha de envase em uma vinícola na Espanha, em imagem ilustrativa. Foto: Gobierno de Castilla-La Mancha, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2021-12-10_-_Visita_a_las_instalaciones_de_la_bodega_%E2%80%98Jes%C3%BAs_del_Perd%C3%B3n%E2%80%99_-_51737878759.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0)
 destaque: 0

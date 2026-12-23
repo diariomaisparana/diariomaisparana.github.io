@@ -1,6 +1,7 @@
 titulo: Manutenção preditiva deixa de ser assunto só de grande indústria
 linha_fina: Sensores mais baratos e projetos menores permitem que pequenas fábricas comecem por uma única máquina crítica
-categoria: industria-4-0
+categoria: tecnologia
+estado: parana
 imagem: /static/img/capas/manutencao-preditiva.jpg
 legenda: Compressor em casa de máquinas de um sistema industrial de refrigeração. Foto recortada: Endora6398, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Screw_compressor_2.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0)
 destaque: 0

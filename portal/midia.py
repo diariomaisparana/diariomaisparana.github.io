@@ -27,5 +27,11 @@ def salvar_imagem(arquivo, largura_maxima=1600):
     return url_for("publico.midia", arquivo=nome)
 
 
+def dimensoes(endereco):
+    """Largura e altura de uma imagem já salva, para reservar o espaço dela na página."""
+    with Image.open(current_app.config["UPLOAD_DIR"] / endereco.rsplit("/", 1)[1]) as imagem:
+        return imagem.size
+
+
 def endereco_valido(valor):
     return valor.startswith(("https://", "http://", "/midia/", "/static/"))

@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 {% import "_partes.html" as p with context %}
+{% from "_anuncio.html" import anuncio with context %}
 {% block meta %}{{ super() }}
-<meta property="og:image" content="{{ url_for('static', filename='img/social.png', _external=True) }}">
+<meta property="og:image" content="{{ url_for('static', filename='img/' ~ marca.social, _external=True) }}">
 <meta name="twitter:card" content="summary_large_image">{% endblock %}
 {% block conteudo %}
-<h1 class="oculto">{{ cfg.nome }}</h1>
+<h1 class="oculto">{{ marca.nome }}</h1>
 <div class="mapa mapa-capa">{% if cfg.fundo %}<img class="fundo" src="{{ cfg.fundo }}" alt="" aria-hidden="true">{% endif %}
 <div class="largura abertura{% if not manchete %} abertura-sem-manchete{% endif %}">
   {% if manchete %}<div class="manchete">{{ p.chamada(manchete, nivel=2, prioridade=true) }}</div>{% endif %}
@@ -20,10 +21,35 @@
 {% if giro %}
 <section class="largura secao" aria-labelledby="t-giro">
   <div class="cabeca">
-    <h2 id="t-giro">{{ t('Giro de Notícias') }}</h2>
-    <a href="{{ url_for('publico.giro') }}">{{ t('Ver todas') }}</a>
+    <h2 id="t-giro">{{ t('Destaques') if estado else t('Giro de Notícias') }}</h2>
+    <a href="{{ url_for('publico.noticias', slug=estado.slug) if estado else url_for('publico.giro') }}">{{ t('Ver todas') }}</a>
   </div>
   <div class="grade grade-4">{% for n in giro %}{{ p.chamada(n, com_resumo=false) }}{% endfor %}</div>
+</section>
+{% endif %}
+
+<div class="largura">{{ anuncio(1) }}</div>
+
+{% if estados %}
+<section class="largura secao" aria-labelledby="t-estados">
+  <div class="cabeca"><h2 id="t-estados">{{ t('Nos estados') }}</h2></div>
+  <div class="grade estados">
+    {% for e in estados %}
+    <section class="uf" style="--primaria:{{ e.cor }}" aria-labelledby="t-{{ e.uf.slug }}">
+      <h3 id="t-{{ e.uf.slug }}" class="tarja"><a href="{{ url_for('publico.estado', slug=e.uf.slug) }}">{{ e.uf.nome }}</a></h3>
+      {{ p.chamada(e.principal, com_resumo=false, nivel=4) }}
+      {% for n in e.lista %}{{ p.chamada(n, com_foto=false, com_resumo=false, nivel=4) }}{% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if mais %}
+<section class="largura secao mais" aria-labelledby="t-mais">
+  <div class="cabeca"><h2 id="t-mais">{{ t('Mais notícias') }}</h2></div>
+  <div class="fila">{% for n in mais %}{{ p.chamada(n) }}{% endfor %}</div>
+  <p><a class="botao" href="{{ url_for('publico.noticias', slug=estado.slug) }}">{{ t('Ver todas') }}</a></p>
 </section>
 {% endif %}
 
@@ -40,4 +66,5 @@
   {% endfor %}
 </div>
 {% endif %}
+<div class="largura">{{ anuncio(2) }}</div>
 {% endblock %}

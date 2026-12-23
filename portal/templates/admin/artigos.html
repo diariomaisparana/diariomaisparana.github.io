@@ -9,7 +9,7 @@
   {% for a in artigos %}
   <tr>
     <td><a class="forte" href="{{ url_for('admin.editar_artigo', artigo_id=a.id) }}">{{ a.titulo }}</a></td>
-    <td>{{ a.categoria or 'Sem categoria' }}</td>
+    <td>{{ a.categoria or 'Sem categoria' }}<small>{{ a.estado or 'Brasil' }}</small></td>
     <td><span class="estado {{ 'estado-ok' if a.publicado }}">{{ 'Publicada' if a.publicado else 'Rascunho' }}</span>{% if a.destaque %}<small>Manchete da capa</small>{% endif %}</td>
     <td class="num">{{ (a.publicado_em or a.atualizado_em)|data }}</td>
     <td class="acoes"><a href="{{ url_for('publico.artigo', slug=a.slug) }}" target="_blank" rel="noopener">Ver</a>
