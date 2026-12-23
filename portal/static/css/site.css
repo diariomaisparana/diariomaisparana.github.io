@@ -17,9 +17,10 @@ main { flex: 1; }
 /* O mapa aparece só no topo e na manchete. As duas partes usam a mesma imagem, e a
    segunda começa onde a primeira parou, contando a altura do topo e do menu. */
 .mapa { position: relative; overflow: hidden; background: var(--topo); color: var(--sobre-topo); }
-.mapa > .largura { position: relative; }
+.mapa > .largura { position: relative; z-index: 1; }
 .fundo { position: absolute; top: 0; left: 0; width: 100%; height: 1200px; max-width: none; object-fit: cover; object-position: 50% 30%; pointer-events: none; }
 .mapa-capa .fundo { top: -274px; }
+.mapa-capa::after { content: ""; position: absolute; inset: auto 0 0; height: 160px; background: linear-gradient(transparent, #fff); }
 h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
 h1, h2, h3 { text-wrap: balance; }
 ul { list-style: none; }
@@ -44,7 +45,7 @@ a { color: inherit; text-decoration: none; }
 .topo-lado { display: grid; justify-items: end; gap: 14px; text-align: right; }
 .topo-slogan { font-size: 16px; font-weight: 600; line-height: 1.4; }
 .topo-slogan span { display: block; font-size: 14px; font-weight: 400; color: var(--apoio-topo); }
-.busca { display: flex; width: 340px; max-width: 100%; background: #fff; }
+.busca { display: flex; width: 340px; max-width: 100%; background: #fff; border: 1px solid #85869b; }
 .busca input { flex: 1; min-width: 0; border: 0; background: none; color: var(--tinta); font: inherit; font-size: 15px; padding: 11px 4px 11px 14px; border-radius: 0; }
 .busca input::placeholder { color: var(--apoio); }
 .busca button { border: 0; background: var(--primaria); color: var(--sobre-primaria); width: 48px; cursor: pointer; display: grid; place-items: center; }
@@ -233,15 +234,15 @@ figcaption a { text-decoration: underline; text-underline-offset: 2px; }
 .materia > p .botao { margin-top: 24px; }
 
 /* Rodapé */
-.rodape { background: color-mix(in srgb, var(--topo) 55%, #000); color: #dcdde8; font-size: 15px; border-top: 6px solid var(--primaria); }
+.rodape { background: #fff; font-size: 15px; border-top: 6px solid var(--primaria); }
 .rodape-grade { display: grid; grid-template-columns: 1.7fr 1fr 1.2fr 1.3fr; gap: 40px; padding-block: 44px 36px; }
 .rodape-logo { width: 210px; height: auto; margin-bottom: 20px; }
 .rodape-dupla { columns: 2; column-gap: 20px; }
-.rodape p { max-width: 50ch; }
-.rodape h2 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: #fff; }
+.rodape p { max-width: 50ch; color: var(--apoio); }
+.rodape h2 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
 .rodape li a { display: inline-block; padding: 4px 0; }
 .rodape li a:hover { text-decoration: underline; text-underline-offset: 3px; }
-.rodape-fim { border-top: 1px solid rgb(255 255 255 / .16); padding-block: 18px 26px; font-size: 13px; }
+.rodape-fim { border-top: 1px solid var(--linha); color: var(--apoio); padding-block: 18px 26px; font-size: 13px; }
 
 @media (max-width: 1000px) {
   .abertura { grid-template-columns: minmax(0, 1fr); gap: 36px; }

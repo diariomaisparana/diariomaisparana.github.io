@@ -16,12 +16,12 @@ PADRAO = {
     "slogan": "Notícias do Brasil e dos estados, todos os dias",
     # Idioma da interface pública: "pt" ou "en" (ver idioma.py)
     "idioma": "pt",
-    # Primária: menu, tarjas e links sobre branco. Destaque: detalhes sobre o topo escuro.
+    # Primária: menu, tarjas e links sobre branco. Destaque: detalhes sobre o topo.
     # Nas páginas dos estados, as duas saem da cor do estado
     "cor_primaria": "#1E771F",
-    "cor_destaque": "#6CCB6E",
-    # Topo e área da manchete: cor e imagem que fica sobre ela. O resto do portal é branco
-    "cor_topo": "#2D2D46",
+    "cor_destaque": "#1E771F",
+    # Topo e área da manchete: cor e imagem que fica sobre ela, o mapa claro da arte das logos
+    "cor_topo": "#FFFFFF",
     "fundo": "/static/img/fundo.webp",
     "logo": "/static/img/logo-brasil.png",
     # Recebimento de pautas e pedidos de anúncio na versão publicada (ver README)
@@ -310,7 +310,9 @@ def _legivel(cor, fundo):
 
 def tema(cfg, uf=None):
     primaria = _legivel(uf["cor"], "#ffffff") if uf else cfg["cor_primaria"]
-    destaque = _legivel(uf["cor"], cfg["cor_topo"]) if uf else cfg["cor_destaque"]
+    # No topo claro, o texto também passa sobre o cinza do mapa
+    fundo = "#F0F0F0" if _luz(cfg["cor_topo"]) > 0.87 else cfg["cor_topo"]
+    destaque = _legivel(uf["cor"], fundo) if uf else cfg["cor_destaque"]
     return {
         "primaria": primaria,
         "sobre_primaria": _contraste(primaria),

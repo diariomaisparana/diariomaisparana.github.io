@@ -3,7 +3,7 @@
 {% block corpo %}
 <main class="entrada">
   <form method="post">
-    <div class="entrada-marca">{% if cfg.logo %}<img src="{{ cfg.logo }}" alt="{{ cfg.nome }}">{% else %}{{ cfg.nome }}{% endif %}</div>
+    <div class="entrada-marca">{% if cfg.logo %}<img src="{{ cfg.logo|versionado }}" alt="{{ cfg.nome }}">{% else %}{{ cfg.nome }}{% endif %}</div>
     <h1>Painel da redação</h1>
     {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
     <input type="hidden" name="csrf" value="{{ csrf() }}">

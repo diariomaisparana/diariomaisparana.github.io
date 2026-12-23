@@ -9,8 +9,8 @@
   <label for="marca">Nome do portal do estado</label><input id="marca" name="marca" value="{{ e.marca or '' }}" placeholder="Portal Diário + Mineiro" required>{{ erro('marca') }}
   <label for="titulo">Frase do topo</label><input id="titulo" name="titulo" value="{{ e.titulo or '' }}" placeholder="Notícias de Minas Gerais" required>{{ erro('titulo') }}
   <label for="cor">Cor</label><div class="cor"><input type="color" value="{{ e.cor or '#1E771F' }}" data-cor="cor" aria-label="Escolher cor"><input id="cor" name="cor" value="{{ e.cor or '#1E771F' }}" maxlength="7"></div><small>Se for clara demais para a leitura, o portal usa um tom mais escuro nos textos e no menu.</small>{{ erro('cor') }}
-  <label for="arquivo">Logotipo</label>{% if e.logo %}<div class="logo-atual"><img src="{{ e.logo }}" alt="Logotipo atual"></div>{% endif %}
-  <input id="arquivo" name="arquivo" type="file" accept="image/png,image/webp,image/jpeg"><small>PNG com fundo transparente e letras claras. Sem logotipo, aparece o nome.</small>{{ erro('logo') }}
+  <label for="arquivo">Logotipo</label>{% if e.logo %}<div class="logo-atual"><img src="{{ e.logo|versionado }}" alt="Logotipo atual"></div>{% endif %}
+  <input id="arquivo" name="arquivo" type="file" accept="image/png,image/webp,image/jpeg"><small>PNG com fundo transparente e letras que apareçam sobre a cor do topo. Sem logotipo, aparece o nome.</small>{{ erro('logo') }}
   <label for="termos">Lugares e termos do estado</label><textarea id="termos" name="termos" rows="4">{{ e.termos or '' }}</textarea><small>Separe por vírgulas. Chamadas que citam estes termos aparecem primeiro na página do estado.</small>
   <label for="ordem">Ordem no menu</label><input id="ordem" name="ordem" type="number" value="{{ e.ordem or 0 }}">
   <button class="botao">Salvar estado</button>

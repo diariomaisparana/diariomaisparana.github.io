@@ -23,10 +23,10 @@
 </head>
 <body{% if estatico %} data-estatico{% endif %}>
 <a class="pular" href="#conteudo">{{ t('Ir para o conteúdo') }}</a>
-<header class="topo mapa">{% if cfg.fundo %}<img class="fundo" src="{{ cfg.fundo }}" alt="" aria-hidden="true">{% endif %}
+<header class="topo mapa">{% if cfg.fundo %}<img class="fundo" src="{{ cfg.fundo|versionado }}" alt="" aria-hidden="true">{% endif %}
   <div class="largura topo-linha">
     <a class="marca" href="{{ url_for('publico.estado', slug=estado.slug) if estado else url_for('publico.capa') }}" aria-label="{{ marca.nome }}, {{ t('página inicial') }}">
-      {% if marca.logo %}<img src="{{ marca.logo }}" alt="{{ marca.nome }}" width="300" height="122" fetchpriority="high">{% else %}<span>{{ marca.nome }}</span>{% endif %}
+      {% if marca.logo %}<img src="{{ marca.logo|versionado }}" alt="{{ marca.nome }}" width="300" height="122" fetchpriority="high">{% else %}<span>{{ marca.nome }}</span>{% endif %}
     </a>
     <div class="topo-lado">
     <p class="topo-slogan">{{ marca.slogan }}<span>{{ agora|data_extensa }}</span></p>
@@ -62,7 +62,7 @@
 <footer class="rodape">
   <div class="largura rodape-grade">
     <div>
-      {% if marca.logo %}<img class="rodape-logo" src="{{ marca.logo }}" alt="{{ marca.nome }}" loading="lazy">{% else %}<strong>{{ marca.nome }}</strong>{% endif %}
+      {% if marca.logo %}<img class="rodape-logo" src="{{ marca.logo|versionado }}" alt="{{ marca.nome }}" loading="lazy">{% else %}<strong>{{ marca.nome }}</strong>{% endif %}
       <p>{{ cfg.rodape|replace('{portal}', cfg.nome) }}</p>
     </div>
     <nav aria-label="{{ t('Estados') }}">

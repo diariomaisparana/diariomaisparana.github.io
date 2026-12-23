@@ -6,7 +6,7 @@
 <meta name="twitter:card" content="summary_large_image">{% endblock %}
 {% block conteudo %}
 <h1 class="oculto">{{ marca.nome }}</h1>
-<div class="mapa mapa-capa">{% if cfg.fundo %}<img class="fundo" src="{{ cfg.fundo }}" alt="" aria-hidden="true">{% endif %}
+<div class="mapa mapa-capa">{% if cfg.fundo %}<img class="fundo" src="{{ cfg.fundo|versionado }}" alt="" aria-hidden="true">{% endif %}
 <div class="largura abertura{% if not manchete %} abertura-sem-manchete{% endif %}">
   {% if manchete %}<div class="manchete">{{ p.chamada(manchete, nivel=2, prioridade=true) }}</div>{% endif %}
   <section class="ultimas" aria-labelledby="t-ultimas">

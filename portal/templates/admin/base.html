@@ -15,7 +15,7 @@
 {% set item = request.endpoint.split('.')[1] %}
 <div class="painel">
   <header class="lateral">
-    <a class="lateral-marca" href="{{ url_for('admin.artigos') }}">{% if cfg.logo %}<img src="{{ cfg.logo }}" alt="{{ cfg.nome }}">{% else %}{{ cfg.nome }}{% endif %}</a>
+    <a class="lateral-marca" href="{{ url_for('admin.artigos') }}">{% if cfg.logo %}<img src="{{ cfg.logo|versionado }}" alt="{{ cfg.nome }}">{% else %}{{ cfg.nome }}{% endif %}</a>
     <nav aria-label="Painel">
       <a href="{{ url_for('admin.artigos') }}" {% if 'artigo' in item %}aria-current="page"{% endif %}>Matérias</a>
       <a href="{{ url_for('admin.fontes') }}" {% if 'fonte' in item %}aria-current="page"{% endif %}>Fontes RSS</a>

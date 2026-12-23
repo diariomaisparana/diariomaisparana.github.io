@@ -1,5 +1,7 @@
 import logging
 from datetime import datetime
+from hashlib import md5
+from pathlib import Path
 
 from flask import Flask, g, render_template, request
 
@@ -8,6 +10,20 @@ import config as configuracao
 from . import admin, db, idioma, publicidade, publico, seguranca, seed, whitelabel
 from .idioma import t
 from .texto import data_curta, data_extensa, markdown_seguro, tempo_relativo, FUSO
+
+
+_versoes = {}
+
+
+def _versao(arquivo):
+    """Resumo do conteúdo. Vai no endereço do arquivo, para o navegador nunca usar uma cópia antiga."""
+    try:
+        chave = (arquivo, arquivo.stat().st_mtime_ns)
+    except OSError:
+        return None
+    if chave not in _versoes:
+        _versoes[chave] = md5(arquivo.read_bytes()).hexdigest()[:8]
+    return _versoes[chave]
 
 
 def create_app(sobrescrever=None):
@@ -25,11 +41,24 @@ def create_app(sobrescrever=None):
         seed.popular()
         seguranca.sincronizar_admin()
 
+    @app.url_defaults
+    def versionar(endpoint, valores):
+        if endpoint == "static" and "v" not in valores:
+            versao = _versao(Path(app.static_folder) / valores["filename"])
+            if versao:
+                valores["v"] = versao
+
+    def versionado(caminho):
+        """O mesmo para endereços guardados no banco, como o do logotipo."""
+        versao = caminho.startswith("/static/") and _versao(Path(app.static_folder) / caminho[8:])
+        return f"{caminho}?v={versao}" if versao else caminho
+
     seguranca.registrar(app)
     app.register_blueprint(publico.bp)
     app.register_blueprint(admin.bp)
 
     app.jinja_env.filters.update(
+        versionado=versionado,
         relativo=lambda v: tempo_relativo(v, idioma.atual()), data=lambda v: data_curta(v, idioma.atual()),
         data_extensa=lambda v: data_extensa(v, idioma.atual()), markdown=markdown_seguro
     )

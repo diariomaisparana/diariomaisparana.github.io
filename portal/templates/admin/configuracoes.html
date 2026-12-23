@@ -11,7 +11,7 @@
   <label for="slogan">Slogan</label><input id="slogan" name="slogan" value="{{ v.slogan }}">
   <label for="idioma">Idioma da interface pública</label><select id="idioma" name="idioma">{% for c, n in idiomas.items() %}<option value="{{ c }}" {% if v.idioma == c %}selected{% endif %}>{{ n }}</option>{% endfor %}</select><small>Traduz menus, botões, datas e avisos. Matérias, categorias, slogan e textos institucionais ficam como foram escritos.</small>{{ erro('idioma') }}
   <div class="dupla">{{ cor('cor_primaria', 'Cor primária') }}{{ cor('cor_destaque', 'Cor de destaque') }}{{ cor('cor_topo', 'Cor do topo') }}</div>
-  <label for="arquivo">Logotipo</label>{% if v.logo %}<div class="logo-atual"><img src="{{ v.logo }}" alt="Logotipo atual"></div>{% endif %}
+  <label for="arquivo">Logotipo</label>{% if v.logo %}<div class="logo-atual"><img src="{{ v.logo|versionado }}" alt="Logotipo atual"></div>{% endif %}
   <input id="arquivo" name="arquivo" type="file" accept="image/png,image/webp,image/jpeg"><small>Use PNG com fundo transparente: o logotipo fica sobre o topo do portal.</small>
   <label for="logo">Endereço do logotipo</label><input id="logo" name="logo" value="{{ v.logo }}"><small>Deixe vazio para mostrar o nome do portal em texto.</small>{{ erro('logo') }}
   <label for="arquivo_fundo">Imagem do topo</label><input id="arquivo_fundo" name="arquivo_fundo" type="file" accept="image/png,image/webp,image/jpeg">
